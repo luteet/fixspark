@@ -50,7 +50,7 @@
 		text-transform: uppercase;
 		white-space: nowrap;
 
-		svg {
+		svg, img {
 			width: 24px;
 			height: 24px;
 
@@ -58,6 +58,10 @@
 
 			color: currentColor;
 			opacity: .85;
+		}
+
+		img {
+			object-fit: contain;
 		}
 
 		// separator dot, centred between two items
