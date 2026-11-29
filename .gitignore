@@ -2,3 +2,7 @@
 /DESIGN-example.md
 /Fix-Spark.pdf
 /layout/node_modules
+themes
+.vscode
+.roo
+mcp
