@@ -160,3 +160,12 @@ add_action( 'wp_enqueue_scripts', 'remove_wp_block_library_css', 100 );
 require_once ("includes/404-logger.php");
 
 // --- /404 LOGGER ---
+
+
+
+// --- UPDATE EMAILS ---
+
+// Silence "plugins were updated" and related core update notification emails.
+require_once ("includes/update-emails.php");
+
+// --- /UPDATE EMAILS ---
