@@ -48,6 +48,16 @@
 
 			color: var(--icon);
 		}
+
+		i {
+			display: inline-block;
+
+			width: 18px;
+			height: 18px;
+
+			background-color: var(--icon);
+			mask-size: contain;
+		}
 	}
 
 	// .trust__note
