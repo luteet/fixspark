@@ -32,18 +32,23 @@ if (empty($title_words) && empty($title_suffix)) {
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 
+$video = get_field("hero_video");
 $eyebrow = get_field("hero_eyebrow");
 
 $phone_label = get_field("hero_call_label");
 $phone = get_field("contacts_phone", "option");
 $book_label = get_field("hero_book_label");
 
+$advantages = get_field("advantages", "option");
+
 ?>
 <section class="hero" id="top" data-theme="dark-surface"<?= $zoom_attr ?>>
 	<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
-	<video class="hero__background"<?= $cue_attr ?> autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-		<source src="<?= ASSETS_URI ?>img/17246203-hd_1920_1080_30fps.mp4" type="video/mp4">
-	</video>
+	<?php if(!empty($video)) { ?>
+		<video class="hero__background"<?= $cue_attr ?> autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+			<source src="<?= $video ?>" type="video/mp4">
+		</video>
+	<?php } ?>
 	<div class="hero__scrim" aria-hidden="true"></div>
 	<div class="container hero__inner"<?= $cue_attr ?>>
 		<div class="hero__content">
@@ -123,3 +128,21 @@ $book_label = get_field("hero_book_label");
 		</div>
 	</div>
 </section>
+
+<?php if(!empty($advantages)) { ?>
+	<div class="trust"<?= $is_editor ? " style=\"margin-top: 16px;\"" : "" ?>>
+		<div class="container trust__inner">
+			<div class="trust__benefits">
+				<?php foreach ($advantages as $item) { ?>
+					<span class="trust__item">
+						<?php if($item["advantage_icon"]) { ?>
+							<i style="mask-image: url(<?= $item["advantage_icon"] ?>)"></i>
+						<?php } ?>
+						<?= $item["advantage_text"] ?>
+					</span>
+				<?php } ?>
+			</div>
+			<span class="trust__note">Mon – Sat, 7 AM – 7 PM · San Diego County</span>
+		</div>
+	</div>
+<?php } ?>
