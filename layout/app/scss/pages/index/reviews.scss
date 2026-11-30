@@ -48,6 +48,27 @@
 			padding-inline: 0;
 		}
 
+		&:not(.swiper-initialized) {
+			--flex-gap: 24px;
+			--flex-cols: 1;
+
+			.swiper-wrapper {
+				gap: var(--flex-gap);
+			}
+
+			@media (min-width: 640px) {
+				--flex-cols: 2;
+			}
+
+			@media (min-width: 1024px) {
+				--flex-cols: 3;
+			}
+		}
+
+		&:not(.swiper-initialized) .swiper-slide {
+			width: calc((100% / var(--flex-cols)) - ((var(--flex-cols) - 1) * var(--flex-gap) / var(--flex-cols)));
+		}
+
 		.swiper-slide {
 			height: auto;
 			display: flex;
