@@ -1,0 +1,16 @@
+{
+	"name": "acf/home-hero",
+	"title": "Home Hero",
+	"description": "Home page first screen: headline, call to action, trust and customer story.",
+	"category": "fixspark",
+	"icon": "align-full-width",
+	"keywords": ["hero", "home", "first screen"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "home-hero.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}

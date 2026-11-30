@@ -1,0 +1,264 @@
+/**
+ * Editor token reference styles.
+ *
+ * Minimal admin styling: the button sits in the editor header settings area,
+ * the panel floats under it and stays inside the viewport.
+ */
+
+.fstk-tokens__button {
+	gap: 6px;
+}
+
+.fstk-tokens__button-icon {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11px;
+	line-height: 1;
+	opacity: 0.7;
+}
+
+.fstk-tokens__panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 100000;
+
+	display: flex;
+	flex-direction: column;
+
+	width: 420px;
+	max-width: calc(100vw - 32px);
+	max-height: min(70vh, 640px);
+
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 3px 20px rgba(0, 0, 0, 0.2);
+}
+
+.fstk-tokens__panel[hidden] {
+	display: none;
+}
+
+.fstk-tokens__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+
+	padding: 12px 12px 8px;
+}
+
+.fstk-tokens__title {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+
+	color: #1d2327;
+}
+
+.fstk-tokens__close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 28px;
+	padding: 0;
+
+	font-size: 20px;
+	line-height: 1;
+
+	color: #646970;
+
+	background: transparent;
+	border: 0;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.fstk-tokens__close:hover {
+	color: #1d2327;
+
+	background: #f0f0f1;
+}
+
+.fstk-tokens__close:focus-visible,
+.fstk-tokens__item:focus-visible,
+.fstk-tokens__search:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+.fstk-tokens__search {
+	flex: 0 0 auto;
+
+	height: 32px;
+	margin: 0 12px 8px;
+	padding: 0 8px;
+
+	font-size: 13px;
+
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+}
+
+.fstk-tokens__search:focus {
+	border-color: #2271b1;
+	outline-offset: 1px;
+}
+
+.fstk-tokens__body {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.fstk-tokens__group + .fstk-tokens__group {
+	margin-top: 4px;
+}
+
+.fstk-tokens__group-title {
+	padding: 8px 12px 4px;
+
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+
+	color: #646970;
+}
+
+.fstk-tokens__list {
+	margin: 0;
+	padding: 0;
+
+	list-style: none;
+}
+
+.fstk-tokens__row {
+	margin: 0;
+}
+
+.fstk-tokens__item {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+
+	width: 100%;
+	padding: 8px 64px 8px 12px;
+
+	text-align: left;
+
+	background: transparent;
+	border: 0;
+	border-top: 1px solid #f0f0f1;
+	cursor: pointer;
+}
+
+.fstk-tokens__item:hover {
+	background: #f6f7f7;
+}
+
+.fstk-tokens__code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.5;
+
+	color: #1d2327;
+	overflow-wrap: anywhere;
+}
+
+.fstk-tokens__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: baseline;
+
+	max-width: 100%;
+
+	font-size: 11px;
+	line-height: 1.5;
+}
+
+.fstk-tokens__label {
+	color: #646970;
+}
+
+.fstk-tokens__value {
+	overflow: hidden;
+	max-width: 100%;
+
+	color: #50575e;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fstk-tokens__status {
+	position: absolute;
+	top: 8px;
+	right: 12px;
+
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.6;
+
+	color: #00a32a;
+	opacity: 0;
+
+	pointer-events: none;
+	transition: opacity 120ms ease-in-out;
+}
+
+.fstk-tokens__item.is-copied {
+	background: #edfaef;
+}
+
+.fstk-tokens__item.is-copied .fstk-tokens__status {
+	opacity: 1;
+}
+
+.fstk-tokens__item.is-error {
+	background: #fcf0f1;
+}
+
+.fstk-tokens__item.is-error .fstk-tokens__status {
+	color: #d63638;
+	opacity: 1;
+}
+
+.fstk-tokens__empty {
+	margin: 0;
+	padding: 16px 12px;
+
+	font-size: 12px;
+
+	color: #646970;
+	text-align: center;
+}
+
+.fstk-tokens__empty[hidden] {
+	display: none;
+}
+
+.fstk-tokens__hint {
+	flex: 0 0 auto;
+
+	margin: 0;
+	padding: 8px 12px;
+
+	font-size: 11px;
+	line-height: 1.6;
+
+	color: #646970;
+
+	border-top: 1px solid #f0f0f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fstk-tokens__status {
+		transition: none;
+	}
+}
