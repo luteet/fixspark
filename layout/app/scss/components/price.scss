@@ -2,7 +2,7 @@
 // current one. Only the diagnostic fee uses it: the cut is the point, so the
 // old number stays readable instead of being removed.
 
-.price-was {
+.price-was, strong + del {
 	margin-left: 0.4ch;
 
 	font-family: var(--font-body);
