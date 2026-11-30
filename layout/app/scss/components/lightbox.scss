@@ -49,3 +49,32 @@ html.is-lightbox-open .fslightbox-container {
 		padding-right: var(--scrollbar-width, 0px);
 	}
 }
+
+// Caption of the opened photo. js/modules/lightbox.js appends it to the
+// plug-in overlay from the data-caption of the triggering link, so it lives
+// inside the dialog and goes away with it. The gradient repeats the one the
+// case tile uses for its own text, which keeps the description readable over
+// any photo; pointer-events stay off so swiping still starts under the text.
+
+.lightbox-caption {
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	z-index: 3;
+
+	padding: var(--space-10) var(--space-4) var(--space-5);
+
+	font-size: var(--text-sm);
+	line-height: var(--leading-body);
+	text-align: center;
+
+	color: var(--on-dark);
+	background-image: linear-gradient(180deg, rgba(11, 42, 60, 0) 0%, rgba(11, 42, 60, 0.88) 62%, rgba(11, 42, 60, 0.96) 100%);
+
+	pointer-events: none;
+
+	@media (min-width: 64rem) {
+		padding: var(--space-12) var(--space-16) var(--space-6);
+
+		font-size: var(--text-base);
+	}
+}

@@ -13,6 +13,35 @@
 
 const PLUGIN_OPEN_CLASS = "fslightbox-open";
 const OPEN_CLASS = "is-lightbox-open";
+const CAPTION_CLASS = "lightbox-caption";
+
+// The plug-in has no caption of its own: it collects every extra data-* value
+// into customAttributes but never renders it. The module therefore reads the
+// description from the link that opened the photo and puts it inside the
+// overlay, so the text belongs to the same dialog and leaves with it on close.
+function setCaption(text) {
+	const container = document.querySelector(".fslightbox-container");
+
+	if (!container) return;
+
+	const existing = container.querySelector("." + CAPTION_CLASS);
+
+	if (!text) {
+		if (existing) existing.remove();
+
+		return;
+	}
+
+	const caption = existing || document.createElement("div");
+
+	if (!existing) {
+		caption.className = CAPTION_CLASS;
+
+		container.appendChild(caption);
+	}
+
+	caption.textContent = text;
+}
 
 // Measured with a probe, not from the document: by the time the state class
 // appears the root scrollbar is already hidden and clientWidth is misleading.
@@ -49,6 +78,18 @@ export function initLightbox() {
 	});
 
 	window.refreshFsLightbox();
+
+	// The plug-in opens the photo from its own click handler, so the caption is
+	// written on the next frame, when the overlay already exists in the DOM.
+	links.forEach(function (link) {
+		link.addEventListener("click", function () {
+			const text = link.getAttribute("data-caption") || "";
+
+			requestAnimationFrame(function () {
+				setCaption(text);
+			});
+		});
+	});
 
 	const root = document.documentElement;
 	let isOpen = false;
