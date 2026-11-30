@@ -66,13 +66,8 @@ add_filter('wp_get_attachment_image', function($html, $attachment_id, $size){
         ? preg_replace('/\.(jpg|jpeg|png)/i', '.webp', $srcset) 
         : '';
 
-    $avif_source = $srcset && (strpos($srcset, '.webp') === false) 
-        ? '<source srcset="' . preg_replace('/\.(jpg|jpeg|png)/i', '.avif', $srcset) . '" sizes="' . $sizes . '" type="image/avif">' 
-        : '';
-
     return "
     <picture>
-        $avif_source
         <source srcset='$webp_srcset' sizes='$sizes' type='image/webp'>
         $html
     </picture>";
