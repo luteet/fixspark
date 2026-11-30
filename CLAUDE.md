@@ -190,8 +190,10 @@ themes/fixspark/
 числом), `tel` (`tel:` + цифры), `upper`, `lower`, `br` (`nl2br`), `raw` (без `esc_html`).
 Неизвестный токен остаётся в тексте как есть. `{{ }}` не использовать: `tag_wrapper()` в
 `includes/utilities.php` превращает их в `<strong>`/`</strong>`. Замена работает через
-фильтры `the_content` и `acf/format_value` (в админке — нет, чтобы токен не затирался при
-сохранении), точечно — `fixspark_option('footer_about')`.
+`the_content`, `acf/format_value` и `render_block`. Сырой токен остаётся только при загрузке
+значения в поле формы — `fixspark_is_token_form_load()` (`is_admin()` без AJAX: страница
+настроек, экран редактирования). Превью блоков в редакторе идёт через AJAX/REST и получает
+подставленное значение. Точечно — `fixspark_option('footer_about')`.
 
 **Текстовый домен.** В `register_nav_menus()` сейчас `'raft'` (наследие стартовой темы).
 Не переименовывать без отдельной задачи.
