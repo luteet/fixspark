@@ -1,0 +1,121 @@
+<?php
+/**
+ * Repairs block — render template.
+ *
+ * Markup is copied from layout/app/html/repairs.html. Cards are built from the
+ * three latest `cases` posts: title, quote, invoice price, location page,
+ * brand, completion date and the featured image. The read-more link points to
+ * the URL set in the block, because cases themselves have no public URLs.
+ *
+ * In the editor the block renders in preview mode ($is_preview): scroll-cue
+ * attributes are left out and the section is zoomed out slightly so the
+ * three-column grid fits the editor canvas.
+ */
+
+$is_editor = !empty($is_preview);
+
+$eyebrow    = get_field('repairs_eyebrow');
+$title      = get_field('repairs_title');
+$lead       = get_field('repairs_lead');
+$read_label = get_field('repairs_read_label');
+$read_url   = get_field('repairs_read_url');
+
+$cases = get_posts([
+	'post_type'   => 'cases',
+	'numberposts' => 3,
+	'post_status' => 'publish',
+	'orderby'     => 'date',
+	'order'       => 'DESC',
+]);
+
+// The cards are the main content of the section: without cases it stays empty.
+if (empty($title) || empty($cases)) {
+	if ($is_editor) {
+		get_template_part('parts/blocks/empty-state', null, [
+			'fields' => 'Title and cases posts',
+		]);
+	}
+
+	return;
+}
+
+$zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
+$cue_attr  = $is_editor ? '' : ' data-cue="fade"';
+?>
+<section class="section repairs" id="repairs"<?= $zoom_attr ?>>
+	<div class="section-background" aria-hidden="true"></div>
+
+	<div class="container">
+		<?php if ($eyebrow || $title || $lead) : ?>
+			<div class="section-head"<?= $cue_attr ?>>
+				<div class="section-head__text">
+					<?php if ($eyebrow) : ?>
+						<p class="eyebrow"><?= esc_html($eyebrow) ?></p>
+					<?php endif; ?>
+					<?php if ($title) : ?>
+						<h2 class="section-head__title"><?= wp_kses_post($title) ?></h2>
+					<?php endif; ?>
+					<?php if ($lead) : ?>
+						<p class="section-lead"><?= wp_kses_post($lead) ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php endif; ?>
+
+		<div class="repairs__grid"<?= $cue_attr ?>>
+			<?php foreach ($cases as $index => $case) : ?>
+				<?php
+					$number     = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
+					$case_title = get_the_title($case);
+
+					$location_id = (int) get_field('location_page', $case->ID);
+					$brand_id    = (int) get_field('brand', $case->ID);
+					$date        = get_field('date', $case->ID);
+					$price       = trim((string) get_field('repair_price', $case->ID));
+					$quote       = get_field('quote', $case->ID);
+
+					$location_title = $location_id ? get_the_title($location_id) : '';
+					$brand_title    = $brand_id ? get_the_title($brand_id) : '';
+
+					$meta_parts = array_filter([
+						$location_title,
+						$brand_title,
+						$date ? date_i18n('M Y', strtotime($date)) : '',
+					]);
+
+					$media_label = sprintf('Case %s: %s', $number, $case_title);
+
+					if ($location_title) {
+						$media_label .= ', ' . $location_title;
+					}
+
+					$image_id = (int) get_post_thumbnail_id($case);
+				?>
+				<article class="case-card">
+					<div class="case-card__media" aria-label="<?= esc_attr($media_label) ?>.">
+						<?php if ($image_id) : ?>
+							<?= get_image($image_id, 'medium_large', ['alt' => '']) ?>
+						<?php endif; ?>
+					</div>
+					<div class="case-card__body">
+						<?php if (!empty($meta_parts)) : ?>
+							<p class="case-card__meta"><?= implode(' &middot; ', array_map('esc_html', $meta_parts)) ?></p>
+						<?php endif; ?>
+						<h3 class="case-card__title"><?= esc_html($case_title) ?></h3>
+						<?php if ($quote) : ?>
+							<p class="case-card__text"><?= wp_kses_post($quote) ?></p>
+						<?php endif; ?>
+						<div class="case-card__footer">
+							<?php if ($read_label && $read_url) : ?>
+								<a href="<?= esc_url($read_url) ?>" class="case-card__link" aria-label="<?= esc_attr($read_label . ': ' . $case_title) ?>">
+									<?= esc_html($read_label) ?>
+								</a>
+							<?php endif; ?>
+							<span class="case-card__price"><?= '' !== $price ? '$' . esc_html($price) : '$&mdash;' ?></span>
+						</div>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,16 @@
+{
+	"name": "acf/repairs",
+	"title": "Repairs",
+	"description": "The three latest cases from the Cases post type with the invoice price.",
+	"category": "fixspark",
+	"icon": "portfolio",
+	"keywords": ["repairs", "cases", "recent work"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "repairs.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
