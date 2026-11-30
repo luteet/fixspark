@@ -812,3 +812,7 @@
 		}
 	}
 }
+
+body:has(#wpadminbar) .header {
+	top: calc(var(--page-gutter) + 32px);
+}
