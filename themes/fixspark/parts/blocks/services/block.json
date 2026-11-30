@@ -1,0 +1,16 @@
+{
+	"name": "acf/services",
+	"title": "Services",
+	"description": "Service list with prices from the Services post type and a synced image preview.",
+	"category": "fixspark",
+	"icon": "grid-view",
+	"keywords": ["services", "prices", "list"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "services.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
