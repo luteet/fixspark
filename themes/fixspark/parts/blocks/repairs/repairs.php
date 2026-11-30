@@ -18,7 +18,7 @@ $eyebrow    = get_field('repairs_eyebrow');
 $title      = get_field('repairs_title');
 $lead       = get_field('repairs_lead');
 $read_label = get_field('repairs_read_label');
-$read_url   = get_field('repairs_read_url');
+$read_url   = get_permalink(284);
 
 $cases = get_posts([
 	'post_type'   => 'cases',
@@ -50,13 +50,19 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 			<div class="section-head"<?= $cue_attr ?>>
 				<div class="section-head__text">
 					<?php if ($eyebrow) : ?>
-						<p class="eyebrow"><?= esc_html($eyebrow) ?></p>
+						<p class="eyebrow">
+							<?= esc_html($eyebrow) ?>
+						</p>
 					<?php endif; ?>
 					<?php if ($title) : ?>
-						<h2 class="section-head__title"><?= wp_kses_post($title) ?></h2>
+						<h2 class="section-head__title">
+							<?= wp_kses_post($title) ?>
+						</h2>
 					<?php endif; ?>
 					<?php if ($lead) : ?>
-						<p class="section-lead"><?= wp_kses_post($lead) ?></p>
+						<p class="section-lead">
+							<?= wp_kses_post($lead) ?>
+						</p>
 					<?php endif; ?>
 				</div>
 			</div>

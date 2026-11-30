@@ -1,0 +1,16 @@
+{
+	"name": "acf/reviews",
+	"title": "Reviews",
+	"description": "Google reviews section: editable heading, static review cards until the Google account is connected.",
+	"category": "fixspark",
+	"icon": "star-filled",
+	"keywords": ["reviews", "google", "rating"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "reviews.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
