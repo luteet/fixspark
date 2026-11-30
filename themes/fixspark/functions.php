@@ -134,6 +134,14 @@ require_once ("includes/blocks.php");
 
 
 
+// --- EDITOR ---
+
+require_once ("includes/editor-links.php");
+
+// --- /EDITOR ---
+
+
+
 // --- DISABLING GUTENBERG CSS ---
 
 function remove_wp_block_library_css(){
