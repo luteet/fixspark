@@ -1,0 +1,16 @@
+{
+	"name": "acf/pricing",
+	"title": "Pricing",
+	"description": "Diagnostic fees from the Theme options and repair ranges from the Services post type.",
+	"category": "fixspark",
+	"icon": "editor-table",
+	"keywords": ["pricing", "prices", "cost", "diagnostic"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "pricing.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
