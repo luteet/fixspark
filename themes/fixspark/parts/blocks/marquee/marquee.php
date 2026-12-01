@@ -12,6 +12,8 @@
  * the group to fill the track, so only one group is printed here.
  */
 
+$is_editor = !empty($is_preview);
+
 $advantages = get_field('advantages', 'option');
 
 $items = [];
@@ -41,9 +43,13 @@ if (empty($items)) {
 
 	return;
 }
+
+$zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
+$track_attr = $is_editor ? " style=\"--marquee-duration: 0s; padding-left: 32px\"" : '';
+
 ?>
-<div class="marquee">
-	<div class="marquee__track">
+<div class="marquee"<?= $zoom_attr ?>>
+	<div class="marquee__track"<?= $track_attr ?>>
 		<ul class="marquee__group">
 			<?php foreach ($items as $item) : ?>
 				<li class="marquee__item">
