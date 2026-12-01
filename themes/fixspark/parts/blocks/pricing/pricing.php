@@ -15,12 +15,12 @@
 
 $is_editor = !empty($is_preview);
 
-$eyebrow          = get_field('pricing_eyebrow');
-$title            = get_field('pricing_title');
-$lead             = get_field('pricing_lead');
-$standard_label   = get_field('pricing_standard_label');
-$commercial_label = get_field('pricing_commercial_label');
-$note             = get_field('pricing_note');
+$eyebrow          = get_block_field('pricing_eyebrow');
+$title            = get_block_field('pricing_title');
+$lead             = get_block_field('pricing_lead');
+$standard_label   = get_block_field('pricing_standard_label');
+$commercial_label = get_block_field('pricing_commercial_label');
+$note             = get_block_field('pricing_note');
 
 $services = get_posts([
 	'post_type'   => 'services',

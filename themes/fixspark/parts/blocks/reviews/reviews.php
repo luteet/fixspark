@@ -14,9 +14,9 @@
 
 $is_editor = !empty($is_preview);
 
-$eyebrow = get_field('reviews_eyebrow');
-$title   = get_field('reviews_title');
-$lead    = get_field('reviews_lead');
+$eyebrow = get_block_field('reviews_eyebrow');
+$title   = get_block_field('reviews_title');
+$lead    = get_block_field('reviews_lead');
 
 // The title is the main content of the section: without it the block stays empty.
 if (empty($title)) {

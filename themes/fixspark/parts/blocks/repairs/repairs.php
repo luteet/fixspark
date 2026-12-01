@@ -14,10 +14,11 @@
 
 $is_editor = !empty($is_preview);
 
-$eyebrow    = get_field('repairs_eyebrow');
-$title      = get_field('repairs_title');
-$lead       = get_field('repairs_lead');
-$read_label = get_field('repairs_read_label');
+$eyebrow    = get_block_field('repairs_eyebrow');
+$title      = get_block_field('repairs_title');
+$lead       = get_block_field('repairs_lead');
+
+$read_label = get_block_field('repairs_read_label');
 $read_url   = get_permalink(284);
 
 $cases = get_posts([

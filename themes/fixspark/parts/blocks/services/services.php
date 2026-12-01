@@ -16,11 +16,11 @@
 
 $is_editor = !empty($is_preview);
 
-$eyebrow    = get_field('services_eyebrow');
-$title      = get_field('services_title');
-$lead       = get_field('services_lead');
-$view_label = get_field('services_view_label');
-$note       = get_field('services_note');
+$eyebrow    = get_block_field('services_eyebrow');
+$title      = get_block_field('services_title');
+$lead       = get_block_field('services_lead');
+$view_label = get_block_field('services_view_label');
+$note       = get_block_field('services_note');
 
 $services = get_posts([
 	'post_type'   => 'services',

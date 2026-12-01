@@ -95,3 +95,7 @@ function get_nav_menu($menu_name) {
 
     return $menu_items_array;
 }
+
+function get_block_field($field) {
+	return get_field($field) ?: get_field($field, 'option');
+}
