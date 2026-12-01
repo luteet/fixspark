@@ -39,7 +39,13 @@ $phone_label = get_field("hero_call_label");
 $phone = get_field("contacts_phone", "option");
 $book_label = get_field("hero_book_label");
 
+$case = get_field("hero_case");
+
 $advantages = get_field("advantages", "option");
+
+$diagnostic            = get_field('diagnostic', 'option');
+$commercial_diagnostic = get_field('commercial_diagnostic', 'option');
+
 
 ?>
 <section class="hero" id="top" data-theme="dark-surface"<?= $zoom_attr ?>>
@@ -107,25 +113,45 @@ $advantages = get_field("advantages", "option");
 				</a>
 			</div>
 		</div>
+		
+		<?php if($case) { ?>
+		<?php 
+			$location = get_field("location_page", $case);
+			$location_name = $location ? get_the_title($location) : "-";
+			$date_value = get_field("date", $case);
+			$date_year = wp_date( "Y", strtotime($date_value) );
+			$quote = get_field("quote", $case);
+			$arrival_label = fixspark_duration_label(get_field("arrival", $case));
+			$completion_label = fixspark_completion_label(get_field("completion_days", $case));
+			
+			$is_commercial = get_field("commercial", $case);
+			$diagnostic_price = $is_commercial ? "$" . $commercial_diagnostic["price"] : "$" . $diagnostic["price"];
+			$diagnostic_price_old = $is_commercial ? "$" . $commercial_diagnostic["price_old"] : "$" . $diagnostic["price_old"];
+			$repair_price = "$" . get_field("repair_price", $case) ?: "0";
 
-		<div class="hero__media" role="img" aria-label="Field note: a Sub-Zero refrigerator in North Park was not cooling; the defrost heater was replaced in one visit for $310 after a $70 diagnostic.">
-			<div class="hero__media-top">
-				<span>CUSTOMER SERVICE STORY</span>
-				<span class="hero__tag">NORTH PARK · 2026</span>
-				<span class="hero__tag">Same day</span>
-			</div>
-			<div class="hero__quote">
-				<p>“Sub-Zero not cooling. Defrost heater replaced in one visit.”</p>
-			</div>
-			<span class="hero__tag">Same day</span>
-			<div class="hero__media-bottom">
-				<div class="hero__metrics">
-					<span>Diagnostic <span><b>$70</b> <s class="price-was">$89</s></span></span>
-					<span>Repair <b>$310</b></span>
-					<span>Arrival <b>2 hrs</b></span>
+		?>
+			<div class="hero__media" role="img" aria-label="Note: <?= $quote ?>; Diagnostic: <?= $diagnostic_price ?>; Repair: <?= $repair_price ?>">
+				<div class="hero__media-top">
+					<span>CUSTOMER SERVICE STORY</span>
+					<span class="hero__tag"><?= $location_name ?> · <?= $date_year ?></span>
+					<span class="hero__tag"><?= $completion_label ?></span>
+				</div>
+				<div class="hero__quote">
+					<?php if($quote) { ?>
+						<p>“<?= $quote ?>”</p>
+					<?php } ?>
+				</div>
+				<span class="hero__tag"><?= $completion_label ?></span>
+				<div class="hero__media-bottom">
+					<div class="hero__metrics">
+						<span>Diagnostic <span><b><?= $diagnostic_price ?></b> <s class="price-was"><?= $diagnostic_price_old ?></s></span></span>
+						<span>Repair <b><?= $repair_price ?></b></span>
+						<span>Arrival <b><?= $arrival_label ?: "—" ?></b></span>
+					</div>
 				</div>
 			</div>
-		</div>
+		<?php } ?>
+		
 	</div>
 </section>
 

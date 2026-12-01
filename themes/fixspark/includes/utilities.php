@@ -99,3 +99,58 @@ function get_nav_menu($menu_name) {
 function get_block_field($field) {
 	return get_field($field) ?: get_field($field, 'option');
 }
+
+/**
+ * Convert a duration stored in "H:i" format into a compact label.
+ *
+ * Cases keep the arrival estimate as a time value ("02:30"), while the frontend
+ * shows it as "2 hrs 30 mins". Zero minutes are dropped, so "02:00" becomes
+ * "2 hrs". Invalid or empty values return an empty string.
+ *
+ * @param string $value Duration in "H:i" format.
+ * @return string
+ */
+function fixspark_duration_label($value) {
+	if (!is_string($value) || '' === trim($value)) {
+		return '';
+	}
+
+	$parts = explode(':', trim($value));
+
+	if (count($parts) < 2 || !is_numeric($parts[0]) || !is_numeric($parts[1])) {
+		return '';
+	}
+
+	$hours = (int) $parts[0];
+	$minutes = (int) $parts[1];
+	$labels = [];
+
+	if ($hours > 0) {
+		$labels[] = $hours . ' ' . (1 === $hours ? 'hr' : 'hrs');
+	}
+
+	if ($minutes > 0) {
+		$labels[] = $minutes . ' ' . (1 === $minutes ? 'min' : 'mins');
+	}
+
+	return implode(' ', $labels);
+}
+
+/**
+	* Format how long a case took to complete.
+	*
+	* The case field stores the number of days; an empty value or 0 means the job
+	* was finished the same day.
+	*
+	* @param mixed $days Value of the "completion_days" case field.
+	* @return string
+	*/
+function fixspark_completion_label($days) {
+	$days = (int) $days;
+
+	if ($days < 1) {
+		return 'Same day';
+	}
+
+	return $days . ' ' . (1 === $days ? 'day' : 'days');
+}
