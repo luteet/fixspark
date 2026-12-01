@@ -1,0 +1,16 @@
+{
+	"name": "acf/page-hero",
+	"title": "Page Hero",
+	"description": "Page first screen: headline, call to action, trust and customer story.",
+	"category": "fixspark",
+	"icon": "align-full-width",
+	"keywords": ["hero", "page", "first screen"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "hero.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
