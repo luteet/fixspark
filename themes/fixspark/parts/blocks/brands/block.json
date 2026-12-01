@@ -1,0 +1,16 @@
+{
+	"name": "acf/brands",
+	"title": "Brands",
+	"description": "Brands section: a grid of links built from the published Brands posts, plus a call note. Eyebrow, heading, lead and the note come from Theme options.",
+	"category": "fixspark",
+	"icon": "tag",
+	"keywords": ["brands", "manufacturers"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "brands.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
