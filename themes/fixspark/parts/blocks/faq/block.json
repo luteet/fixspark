@@ -1,0 +1,16 @@
+{
+	"name": "acf/faq",
+	"title": "FAQ",
+	"description": "FAQ section: pick FAQ posts in the block, the section eyebrow and heading come from Theme options. Items are split into two accordion columns.",
+	"category": "fixspark",
+	"icon": "editor-help",
+	"keywords": ["faq", "questions", "accordion"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "faq.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
