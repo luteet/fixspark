@@ -102,7 +102,7 @@ function fixspark_editor_title_styles($settings)
 function fixspark_editor_canvas_styles($settings)
 {
 	array_unshift($settings['styles'], [
-		'css' => sprintf('@import url("%s");', ASSETS_URI . 'css/style.min.css'),
+		'css' => sprintf('@import url("%s");', ASSETS_URI . 'css/style.min.css?v=' . ASSETS_VERSION),
 	]);
 
 	return $settings;
