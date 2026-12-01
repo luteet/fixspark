@@ -1,0 +1,16 @@
+{
+	"name": "acf/booking",
+	"title": "Booking",
+	"description": "Booking section: a dark offer panel with a call button and credentials list, next to the booking form. Only the eyebrow, title and text are edited in the block; the phone, the credentials and the form note come from Theme options.",
+	"category": "fixspark",
+	"icon": "calendar-alt",
+	"keywords": ["booking", "form", "call"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "booking.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
