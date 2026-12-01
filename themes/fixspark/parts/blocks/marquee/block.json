@@ -1,0 +1,16 @@
+{
+	"name": "acf/marquee",
+	"title": "Marquee",
+	"description": "Scrolling strip of the four benefits from Theme options (Advantages). Icons are mask-image so they take the accent-ink colour of the strip.",
+	"category": "fixspark",
+	"icon": "controls-repeat",
+	"keywords": ["marquee", "benefits", "strip"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "marquee.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
