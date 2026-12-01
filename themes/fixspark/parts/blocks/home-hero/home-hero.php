@@ -64,20 +64,20 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 			<?php } ?>
 			<h1 class="hero__title">
 				<?php if ($is_editor) : ?>
-					<span class="hero__title-word">Refrigerator repair,</span> priced before you call.
+					<span class="hero__title-word"><?= $title_words[0]["word"] ?></span> <?= $title_suffix ?>
 				<?php else : ?>
 					<span class="hero__title-slider swiper swiper-vertical" aria-hidden="true">
 						<span class="swiper-wrapper">
-							<span class="swiper-slide hero__title-word">Refrigerator repair,</span>
-							<span class="swiper-slide hero__title-word">Washer repair,</span>
-							<span class="swiper-slide hero__title-word">Dryer repair,</span>
-							<span class="swiper-slide hero__title-word">Dishwasher repair,</span>
-							<span class="swiper-slide hero__title-word">Oven repair,</span>
-							<span class="swiper-slide hero__title-word">Stove repair,</span>
-							<span class="swiper-slide hero__title-word">Freezer repair,</span>
+							<?php foreach ($title_words as $item) { ?>
+								<?php if($item["word"]) { ?>
+									<span class="swiper-slide hero__title-word">
+										<?= $item["word"] ?>
+									</span>
+								<?php } ?>
+							<?php } ?>
 						</span>
 					</span>
-					<span class="visually-hidden">Refrigerator repair,</span> priced before you call.
+					<span class="visually-hidden"><?= $title_words[0]["word"] ?></span> <?= $title_suffix ?>
 				<?php endif; ?>
 			</h1>
 			<p class="hero__lead">
