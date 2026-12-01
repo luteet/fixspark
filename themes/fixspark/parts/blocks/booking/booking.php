@@ -40,6 +40,13 @@ if (empty($title)) {
 	return;
 }
 
+$services = get_posts([
+	'post_type'   => 'services',
+	'numberposts' => -1,
+	'post_status' => 'publish',
+	'orderby'     => ['menu_order' => 'ASC', 'date' => 'ASC'],
+]);
+
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 ?>
@@ -126,15 +133,11 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<label class="form-card__label" for="service">Service</label>
 						<select class="form-card__select" id="service" name="service" required>
 							<option value="" selected disabled data-placeholder="true">Choose an appliance</option>
-							<option>Refrigerator repair</option>
-							<option>Washer repair</option>
-							<option>Dryer repair</option>
-							<option>Oven repair</option>
-							<option>Stove & cooktop repair</option>
-							<option>Dishwasher repair</option>
-							<option>Ice maker repair</option>
-							<option>Freezer repair</option>
-							<option>Commercial kitchen equipment</option>
+							<?php foreach ($services as $index => $service) { ?>
+								<option>
+									<?= esc_html(get_the_title($service)) ?>
+								</option>
+							<?php } ?>
 						</select>
 					</div>
 					<button class="button button--book form-card__button" type="submit">Book service</button>
