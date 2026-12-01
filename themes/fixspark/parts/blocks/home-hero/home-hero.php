@@ -46,7 +46,6 @@ $advantages = get_field("advantages", "option");
 $diagnostic            = get_field('diagnostic', 'option');
 $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 
-
 ?>
 <section class="hero" id="top" data-theme="dark-surface"<?= $zoom_attr ?>>
 	<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
@@ -156,6 +155,10 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 </section>
 
 <?php if(!empty($advantages)) { ?>
+<?php 
+	$hours = get_field("contacts_hours", "option");
+	$address = get_field("contacts_address", "option");
+?>
 	<div class="trust"<?= $is_editor ? " style=\"margin-top: 16px;\"" : "" ?>>
 		<div class="container trust__inner">
 			<div class="trust__benefits">
@@ -168,7 +171,9 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 					</span>
 				<?php } ?>
 			</div>
-			<span class="trust__note">Mon – Sat, 7 AM – 7 PM · San Diego County</span>
+			<span class="trust__note">
+				<?= str_replace(" ", "&nbsp;", $hours) ?> · <?= $address ?>
+			</span>
 		</div>
 	</div>
 <?php } ?>
