@@ -1,0 +1,16 @@
+{
+	"name": "acf/business",
+	"title": "Business",
+	"description": "Commercial offer band: heading, text, an icon benefit list and a CTA button that leads to the booking form.",
+	"category": "fixspark",
+	"icon": "align-wide",
+	"keywords": ["action", "business"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "business.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
