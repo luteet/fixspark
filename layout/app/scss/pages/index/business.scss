@@ -126,7 +126,11 @@
 		width: 24px;
 		height: 24px;
 
-		color: var(--on-dark);
+		background-color: var(--on-dark);
 		opacity: 0.9;
+
+		mask-position: center;
+		mask-repeat: no-repeat;
+		mask-size: contain;
 	}
 }
