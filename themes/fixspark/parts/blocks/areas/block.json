@@ -1,0 +1,16 @@
+{
+	"name": "acf/areas",
+	"title": "Areas",
+	"description": "Service area section: a home base card and cards for nearby zones. Zones come from a Theme repeater where each row picks a page and its own list of covered spots.",
+	"category": "fixspark",
+	"icon": "location",
+	"keywords": ["areas", "zones", "service area"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "areas.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
