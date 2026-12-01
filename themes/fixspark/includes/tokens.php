@@ -234,15 +234,25 @@ function fixspark_option($name, $default = '')
  * True when ACF is printing a value into an editable form field.
  *
  * A field value is loaded into an input only on a plain admin page request
- * (options page, post edit screen, field group editor). Anything served over
- * AJAX or REST is output: ACF block previews, the block editor canvas,
- * front-end responses. Resolving there is what keeps the editor preview in
- * sync with the site, and the form still shows the raw token for editing.
+ * (options page, field group editor, block form). Anything served over AJAX or
+ * REST is output: the block editor canvas, front-end responses. Resolving there
+ * is what keeps the editor preview in sync with the site, and the form still
+ * shows the raw token for editing.
+ *
+ * ACF also renders every block preview during the edit screen request itself and
+ * passes that HTML to the editor as `preloadedBlocks`, before `render_block` is
+ * applied. That render is content, not a form load: ACF flags it with
+ * `acf_doing_block_preview`, and without this check the preloaded preview would
+ * keep the raw token until the block is refreshed over AJAX.
  *
  * @return bool
  */
 function fixspark_is_token_form_load()
 {
+    if (function_exists('acf_get_data') && acf_get_data('acf_doing_block_preview')) {
+        return false;
+    }
+
     return is_admin() && !wp_doing_ajax();
 }
 
