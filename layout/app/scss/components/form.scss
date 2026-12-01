@@ -69,6 +69,12 @@ input, textarea {
 			border-color: var(--link);
 			box-shadow: var(--focus-ring);
 		}
+
+		&:is(span) {
+			padding: var(--space-3) var(--space-4);
+
+			color: var(--muted);
+		}
 	}
 
 	&__select.ss-content .ss-list {
