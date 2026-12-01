@@ -172,7 +172,7 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 				<?php } ?>
 			</div>
 			<span class="trust__note">
-				<?= str_replace(" ", "&nbsp;", $hours) ?> · <?= $address ?>
+				<?= str_replace(" ", "&nbsp;", $hours) ?> <span> · </span><br> <?= $address ?>
 			</span>
 		</div>
 	</div>
