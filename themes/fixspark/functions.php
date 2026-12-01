@@ -25,7 +25,10 @@ add_filter( 'excerpt_more', fn() => '...' );
 
 // Load the built frontend stylesheet into the editor canvas so block previews match the site.
 add_theme_support('editor-styles');
-add_editor_style('assets/css/style.min.css');
+
+// Block editor only: the stylesheet is passed through the editor settings instead of
+// add_editor_style(), which would also inject it into the classic editor.
+add_filter('block_editor_settings_all', 'fixspark_editor_canvas_styles');
 
 // The frontend bundle normalizes headings, so the post title needs its own editor styles.
 add_filter('block_editor_settings_all', 'fixspark_editor_title_styles');
@@ -83,6 +86,24 @@ function fixspark_editor_title_styles($settings)
 			}
 		',
 	];
+
+	return $settings;
+}
+
+/**
+ * Add the compiled frontend stylesheet to the block editor canvas.
+ *
+ * The stylesheet goes first in the settings list so its `@import` stays at the top
+ * of the editor stylesheet and the styles below it can still override it.
+ *
+ * @param array $settings Block editor settings.
+ * @return array
+ */
+function fixspark_editor_canvas_styles($settings)
+{
+	array_unshift($settings['styles'], [
+		'css' => sprintf('@import url("%s");', ASSETS_URI . 'css/style.min.css'),
+	]);
 
 	return $settings;
 }
