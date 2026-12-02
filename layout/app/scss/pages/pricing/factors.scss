@@ -52,6 +52,15 @@
 		box-shadow: var(--elev-raised);
 
 		color: var(--icon);
+
+		i {
+			display: inline-block;
+
+			width: 22px; height: 22px;
+
+			mask-size: contain;
+			background-color: currentColor;
+		}
 	}
 
 	// .price-factors__title
