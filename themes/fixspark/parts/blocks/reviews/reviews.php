@@ -103,7 +103,13 @@ $reviews = [
 					<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-left" />
 				</svg>
 			</button>
-			<div class="swiper-pagination reviews__pagination"></div>
+			<div class="swiper-pagination reviews__pagination">
+				<?php if($is_editor) { ?>
+					<?php for ($index = 0; $index < count($reviews); $index++) { ?>
+						<span class="swiper-pagination-bullet<?= $index == 0 ? " swiper-pagination-bullet-active" : "" ?>"></span>
+					<?php } ?>
+				<?php } ?>
+			</div>
 			<button type="button" class="reviews__nav reviews__next" aria-label="Next reviews">
 				<svg width="18" height="18" aria-hidden="true" focusable="false">
 					<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
