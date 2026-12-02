@@ -28,6 +28,18 @@ $price_note = get_field("services_note", "option");
 
 $case = get_field("hero_case");
 
+if(get_field("hero_last_case")) {
+	$last_post = get_posts([
+		'numberposts' => 1,
+		'post_type'   => 'cases',
+		'post_status' => 'publish',
+	])[0];
+
+	if($last_post) {
+		$case = $last_post->ID;
+	}
+}
+
 $diagnostic            = get_field('diagnostic', 'option');
 $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 
