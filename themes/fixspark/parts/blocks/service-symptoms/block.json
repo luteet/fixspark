@@ -1,0 +1,16 @@
+{
+	"name": "acf/service-symptoms",
+	"title": "Service Symptoms",
+	"description": "Common faults a service fixes: a masked photo on the left and a repeating list of symptoms with an icon, a title and a short description.",
+	"category": "fixspark",
+	"icon": "warning",
+	"keywords": ["symptoms", "faults", "service", "repair", "problems"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "service-symptoms.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
