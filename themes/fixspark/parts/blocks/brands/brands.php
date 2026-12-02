@@ -18,9 +18,10 @@
 
 $is_editor = !empty($is_preview);
 
-$eyebrow = get_block_field('brands_eyebrow');
-$title   = get_block_field('brands_title');
-$lead    = get_block_field('brands_lead');
+$eyebrow  = get_block_field('brands_eyebrow');
+$title    = get_block_field('brands_title');
+$lead     = get_block_field('brands_lead');
+$selected = get_field('brands_selected');
 
 $note = get_field('brands_note', 'option');
 
@@ -28,7 +29,8 @@ $brands = get_posts([
 	'post_type'   => 'brands',
 	'numberposts' => -1,
 	'post_status' => 'publish',
-	'orderby'     => ['menu_order' => 'ASC', 'date' => 'ASC'],
+	'include' 	  => $selected,
+	'orderby'     => !empty($selected) ? 'post__in' : ['menu_order' => 'ASC', 'date' => 'ASC'],
 ]);
 
 // The grid is the main content of the section: without title or brands it stays empty.
