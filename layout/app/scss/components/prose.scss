@@ -1,13 +1,15 @@
 /* ─────────────────────────────────────────────────────────────────────────
  * Long-form content.
  *
- * The guide article is the first place these blocks appear, so the styles stay
- * generic: headings, paragraphs, lists, links, a figure, a table, a pull quote
- * and a callout. The same markup can carry post content once the WordPress
- * theme is built. The two-column shell around it lives in components/article.
+ * The guide article is the first place these blocks appear. Every rule below
+ * targets plain HTML tags inside the article column instead of custom classes:
+ * the same markup is pasted into WordPress through Gutenberg, so styles must
+ * survive without `.prose*` class names. The two-column shell around it lives
+ * in components/article.
  * ─────────────────────────────────────────────────────────────────── */
 
-.prose {
+.article__inner > article {
+	min-width: 0;
 	max-width: var(--measure);
 
 	font-size: var(--text-base);
@@ -19,6 +21,13 @@
 
 	> * + * {
 		margin-top: var(--space-4);
+	}
+
+	// the opening paragraph reads one step up from body copy
+
+	> p:first-of-type {
+		font-size: var(--text-md);
+		line-height: 1.7;
 	}
 
 	h2 {
@@ -59,8 +68,6 @@
 		text-underline-offset: 0.35ch;
 
 		@media (hover: hover) and (pointer: fine) {
-			// .prose a:hover
-
 			&:hover { color: var(--link-hover); }
 		}
 	}
@@ -92,66 +99,55 @@
 		color: var(--icon);
 	}
 
-	// .prose__lead — the opening paragraph, one step up from body copy
+	// figure — an image with its caption, or a table that can scroll sideways
 
-	&__lead {
-		font-size: var(--text-md);
-		line-height: 1.7;
-
-		color: var(--fg-2);
-	}
-
-	// .prose__figure
-
-	&__figure {
+	figure {
 		margin: var(--space-8) 0 0;
-	}
 
-	// .prose__image
+		&:has(table) {
+			overflow-x: auto;
 
-	&__image {
-		display: block;
+			background-color: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius-lg);
 
-		width: 100%;
-		height: auto;
+			-webkit-overflow-scrolling: touch;
 
-		background-color: var(--surface-sunken);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-	}
-
-	// .prose__caption
-
-	&__caption {
-		margin-top: var(--space-3);
-
-		font-size: var(--text-xs);
-		line-height: 1.5;
-
-		color: var(--muted);
-
-		a { font-weight: var(--weight-medium); }
-	}
-
-	// .prose__table — the wrapper scrolls on narrow screens, never the page
-
-	&__table {
-		margin-top: var(--space-8);
-
-		overflow-x: auto;
-
-		background-color: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-
-		-webkit-overflow-scrolling: touch;
-
-		table {
-			width: 100%;
-			min-width: 20rem;
-
-			border-collapse: collapse;
+			figcaption {
+				padding: var(--space-3) var(--space-5);
+			}
 		}
+
+		img {
+			display: block;
+
+			width: 100%;
+			height: auto;
+
+			background-color: var(--surface-sunken);
+			border: 1px solid var(--border);
+			border-radius: var(--radius-lg);
+		}
+
+		figcaption {
+			margin-top: var(--space-3);
+
+			font-size: var(--text-xs);
+			line-height: 1.5;
+
+			color: var(--muted);
+
+			a { font-weight: var(--weight-medium); }
+		}
+	}
+
+	// table — the figure above scrolls on narrow screens, never the page
+
+	table {
+		width: 100%;
+		min-width: 20rem;
+
+		border-collapse: collapse;
 
 		caption {
 			padding: var(--space-4) var(--space-5);
@@ -205,9 +201,9 @@
 		}
 	}
 
-	// .prose__quote — surface change instead of a colored rule
+	// pull quote — surface change instead of a colored rule
 
-	&__quote {
+	blockquote {
 		margin: var(--space-8) 0 0;
 		padding: var(--space-6);
 
@@ -234,9 +230,9 @@
 		}
 	}
 
-	// .prose__callout
+	// callout — a supplementary box inside the article
 
-	&__callout {
+	aside {
 		margin-top: var(--space-8);
 		padding: var(--space-6);
 
@@ -253,9 +249,9 @@
 		}
 	}
 
-	// .prose__note — the closing credit line
+	// the closing credit line
 
-	&__note {
+	> p:last-of-type {
 		margin-top: var(--space-8);
 		padding-top: var(--space-4);
 
@@ -268,7 +264,7 @@
 	}
 
 	@media (max-width: 40rem) {
-		&__quote,
-		&__callout { padding: var(--space-5); }
+		blockquote,
+		aside { padding: var(--space-5); }
 	}
 }
