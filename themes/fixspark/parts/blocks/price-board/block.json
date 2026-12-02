@@ -1,0 +1,16 @@
+{
+	"name": "acf/price-board",
+	"title": "Price Board",
+	"description": "The full pricing page board: diagnostic rows from the Theme options, every published service with its short description and price range, the note and the warranty line.",
+	"category": "fixspark",
+	"icon": "editor-table",
+	"keywords": ["pricing", "rate card", "prices", "services", "diagnostic"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "price-board.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
