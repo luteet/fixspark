@@ -1,0 +1,16 @@
+{
+	"name": "acf/service-price",
+	"title": "Service Price",
+	"description": "Published pricing board for a service page: the diagnostic fee, the current service, extra selected services and a commercial row that always comes last.",
+	"category": "fixspark",
+	"icon": "money-alt",
+	"keywords": ["pricing", "price", "service", "cost", "diagnostic"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "service-price.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
