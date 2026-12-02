@@ -1,0 +1,16 @@
+{
+	"name": "acf/visit-steps",
+	"title": "Visit Steps",
+	"description": "The visit process: the step list comes from the Theme options, while the block can override the eyebrow, title and lead.",
+	"category": "fixspark",
+	"icon": "list-view",
+	"keywords": ["steps", "process", "visit", "how it works"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "visit-steps.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
