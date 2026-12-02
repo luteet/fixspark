@@ -16,6 +16,20 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-6);
 
+		// a page switch replaces the cards and changes the list height — the
+		// browser must not re-anchor the page, the script scrolls it explicitly
+		overflow-anchor: none;
+		scroll-margin-top: calc(var(--header-h) + var(--page-gutter) + 16px);
+
+		// .guides__grid.is-loading — fake page load: the cards fade out, the
+		// script swaps them, jumps to the top of the list and fades them in
+
+		&.is-loading {
+			pointer-events: none;
+
+			.guide-card { opacity: 0; }
+		}
+
 		@media (max-width: 64rem) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -57,10 +71,99 @@
 			}
 		}
 	}
+
+	// .guides__pagination — page switcher under the grid. Placeholder markup:
+	// the WordPress template prints the real pagination links in this slot.
+
+	&__pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+
+		margin-top: var(--space-8);
+	}
+
+	// .guides__page
+
+	&__page {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		min-width: 44px;
+		height: 44px;
+		padding: 0 var(--space-4);
+
+		background-color: var(--surface);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-md);
+
+		font-family: var(--font-body);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-medium);
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+
+		color: var(--fg-2);
+
+		cursor: pointer;
+
+		transition:
+			background-color var(--motion-fast) var(--ease-standard),
+			border-color var(--motion-fast) var(--ease-standard),
+			color var(--motion-fast) var(--ease-standard);
+
+		@media (hover: hover) and (pointer: fine) {
+			// .guides__page:hover
+
+			&:hover:not(:disabled):not([aria-current="page"]) {
+				border-color: var(--fg);
+
+				color: var(--fg);
+			}
+		}
+
+		// .guides__page[aria-current="page"]
+
+		&[aria-current="page"] {
+			background-color: var(--brand-primary);
+			border-color: var(--brand-primary);
+
+			color: var(--brand-primary-on);
+		}
+
+		// .guides__page:disabled
+
+		&:disabled {
+			cursor: default;
+
+			opacity: 0.45;
+		}
+	}
+
+	@media (max-width: 560px) {
+		// .guides__pagination
+
+		&__pagination {
+			gap: var(--space-1);
+		}
+
+		// .guides__page
+
+		&__page {
+			min-width: 40px;
+			height: 40px;
+			padding: 0 var(--space-3);
+		}
+	}
 }
 
 .guide-card {
 	display: flex;
+
+	// the pagination script fades the whole set while the page changes
+	transition: opacity var(--motion-fast) var(--ease-standard);
 
 	// .guide-card__link — the whole card is one link
 

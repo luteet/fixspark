@@ -9,7 +9,7 @@
 	<link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="css/style.min.css?v=1796195344719">
+	<link rel="stylesheet" href="css/style.min.css?v=1796222291538">
 </head>
 
 <body>
@@ -455,7 +455,7 @@
 				</div>
 			</section>
 
-			<section class="section guides" id="guides">
+			<section class="section guides" id="guides" data-guides data-guides-per-page="6">
 				<div class="section-background" aria-hidden="true"></div>
 
 				<div class="container">
@@ -469,7 +469,7 @@
 						<p class="guides__count">8 guides · updated November 2026</p>
 					</div>
 
-					<ul class="guides__grid" data-cue="fade">
+					<ul class="guides__grid" data-cue="fade" data-guides-grid>
 						<li class="guide-card">
 							<a class="guide-card__link" href="guide.html">
 								<span class="guide-card__media">
@@ -688,6 +688,10 @@
 						</li>
 
 					</ul>
+
+					<nav class="guides__pagination" aria-label="Guide pages" data-guides-pagination hidden></nav>
+
+					<p class="visually-hidden" role="status" aria-live="polite" data-guides-status></p>
 				</div>
 			</section>
 
@@ -864,8 +868,8 @@
 		</div>
 	</div>
 
-	<script src="js/libs.min.js?v=1796195344719"></script>
-	<script src="js/main.js?v=1796195344719" type="module"></script>
+	<script src="js/libs.min.js?v=1796222291538"></script>
+	<script src="js/main.js?v=1796222291538" type="module"></script>
 
 </body>
 

@@ -45,7 +45,7 @@
 		</div>
 	</section>
 
-	<section class="section guides" id="guides">
+	<section class="section guides" id="guides" data-guides data-guides-per-page="6">
 		<div class="section-background" aria-hidden="true"></div>
 
 		<div class="container">
@@ -59,7 +59,7 @@
 				<p class="guides__count">8 guides · updated November 2026</p>
 			</div>
 
-			<ul class="guides__grid" data-cue="fade">
+			<ul class="guides__grid" data-cue="fade" data-guides-grid>
 				@@loop("html/guide-card.html", [
 					{
 						"topic": "Diagnostics",
@@ -143,6 +143,10 @@
 					}
 				])
 			</ul>
+
+			<nav class="guides__pagination" aria-label="Guide pages" data-guides-pagination hidden></nav>
+
+			<p class="visually-hidden" role="status" aria-live="polite" data-guides-status></p>
 		</div>
 	</section>
 
