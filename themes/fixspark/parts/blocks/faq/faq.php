@@ -24,7 +24,7 @@ $is_editor = !empty($is_preview);
 $items = get_field('faq_items');
 
 $eyebrow   = get_field('faq_eyebrow', 'option');
-$title     = get_field('faq_title', 'option');
+$title     = get_block_field('faq_title');
 $all_label = get_field('faq_all_label', 'option');
 $all_page  = (int) get_field('faq_all_page', 'option');
 
@@ -32,7 +32,7 @@ $all_page  = (int) get_field('faq_all_page', 'option');
 if (empty($items) || !is_array($items)) {
 	if ($is_editor) {
 		get_template_part('parts/blocks/empty-state', null, [
-			'fields' => 'FAQ items',
+			'fields' => 'Items',
 		]);
 	}
 

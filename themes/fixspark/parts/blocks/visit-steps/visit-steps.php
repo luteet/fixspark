@@ -18,7 +18,7 @@ $is_editor = !empty($is_preview);
 $eyebrow = get_block_field('visit_steps_eyebrow');
 $title   = get_block_field('visit_steps_title');
 $lead    = get_block_field('visit_steps_lead');
-$steps   = get_field('visit_steps_items', 'option');
+$steps   = get_block_field('visit_steps_items');
 
 // The list is the main content of the section: without it the block stays empty.
 if (empty($steps)) {
