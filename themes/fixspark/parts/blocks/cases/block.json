@@ -1,0 +1,16 @@
+{
+	"name": "acf/cases",
+	"title": "Cases",
+	"description": "The case gallery with appliance filter tabs: every published case becomes a photo tile with its fault, brand, area and invoice price.",
+	"category": "fixspark",
+	"icon": "format-gallery",
+	"keywords": ["cases", "gallery", "repairs", "photo", "filter"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "cases.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
