@@ -1,0 +1,16 @@
+{
+	"name": "acf/service-more",
+	"title": "Service More",
+	"description": "Other appliances list for a service page: the services are picked in the block, the heading comes from the Theme options with optional per-block overrides.",
+	"category": "fixspark",
+	"icon": "grid-view",
+	"keywords": ["services", "other appliances", "list", "links"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "service-more.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
