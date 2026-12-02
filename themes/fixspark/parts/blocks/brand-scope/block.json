@@ -1,0 +1,16 @@
+{
+	"name": "acf/brand-scope",
+	"title": "Brand Scope",
+	"description": "What a brand page repairs: the appliance list is filled in the block, the “What the diagnostic covers” card is shared and comes from the Theme options.",
+	"category": "fixspark",
+	"icon": "shield",
+	"keywords": ["brand", "scope", "appliances", "diagnostic", "repair"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "brand-scope.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
