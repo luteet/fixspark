@@ -179,7 +179,7 @@ add_action( 'wp_enqueue_scripts', 'remove_wp_block_library_css', 100 );
 
 // --- BREADCRUMBS ---
 
-// require_once ("includes/breadcrumbs.php");
+require_once ("includes/breadcrumbs.php");
 
 // --- /BREADCRUMBS ---
 

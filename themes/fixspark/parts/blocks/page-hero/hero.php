@@ -38,6 +38,7 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 
 	<div class="container page-hero__inner"<?= $cue_attr ?>>
 		<div class="page-hero__content">
+			<?= !$is_editor ? breadcrumbs() : "" ?>
 			
 			<?php if($eyebrow) { ?>
 				<p class="eyebrow page-hero__eyebrow">

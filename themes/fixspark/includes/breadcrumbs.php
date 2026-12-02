@@ -3,20 +3,20 @@
 function breadcrumbs() {
 
 	/* === OPTIONS === */
-	$text['home']     = pll__("Главная");
+	$text['home']     = "Home";
 	$text['category'] = '%s';
-	$text['search']   = pll__('Поиск по результату "%s"');
-	$text['tag']      = pll__('Записи с меткой "%s"');
-	$text['author']   = pll__('Статьи по автороству "%s"');
-	$text['404']      = pll__('Ошибка 404');
-	$text['page']     = pll__('Страница %s');
+	$text['search']   = 'Search by result "%s"';
+	$text['tag']      = 'Entries tagged "%s"';
+	$text['author']   = 'Articles by "%s"';
+	$text['404']      = 'Error 404';
+	$text['page']     = 'Page %s';
 	$text['cpage']    = 'Comment page %s';
 
-	$wrap_before    = '';
-	$wrap_after     = '';
-	$sep            = '<div class="breadcrumbs__separator">|</div>';
-	$before         = '<div class="breadcrumbs__current">';
-	$after          = '</div>';
+	$wrap_before    = '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol class="breadcrumbs__list">';
+	$wrap_after     = '</ol></nav>';
+	$sep            = '';
+	$before         = '<li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">';
+	$after          = '</span></li>';
 
 	$show_on_home   = 0;
 	$show_home_link = 1;
@@ -26,9 +26,9 @@ function breadcrumbs() {
 
 	global $post;
 	$home_url       = home_url('/');
-	$link           = '';
+	$link           = '<li class="breadcrumbs__item">';
 	$link          	.= '<a class="breadcrumbs__link" href="%1$s">%2$s</a>';
-	$link          	.= '';
+	$link          	.= '</li>';
 	$parent_id      = ( $post ) ? $post->post_parent : '';
 	$home_link      = sprintf( $link, $home_url, $text['home'], 1 );
 
@@ -66,33 +66,6 @@ function breadcrumbs() {
 				} elseif ( $show_last_sep ) echo $sep;
 			}
 
-		} elseif ( is_tax("products-category") ) {
-
-			$parents = get_ancestors( get_query_var('cat'), 'products-category' );
-			foreach ( array_reverse( $parents ) as $cat ) {
-				$position += 1;
-				if ( $position > 1 ) echo $sep;
-				echo sprintf( $link, get_category_link( $cat ), get_cat_name( $cat ), $position );
-			}
-
-			$parent_page_id = pll_get_post(160);
-			$parent_page_title = get_the_title($parent_page_id);
-			$parent_page_url = get_permalink($parent_page_id);
-
-			echo $sep . sprintf( $link, $parent_page_url, $parent_page_title, $position );
-
-			if ( get_query_var( 'paged' ) ) {
-				$position += 1;
-				$cat = get_query_var('cat');
-				echo $sep . sprintf( $link, get_category_link( $cat ), get_cat_name( $cat ), $position );
-				echo $sep . $before . sprintf( $text['page'], get_query_var( 'paged' ) ) . $after;
-			} else {
-				if ( $show_current ) {
-					if ( $position >= 1 ) echo $sep;
-					echo $before . sprintf( $text['category'], single_cat_title( '', false ) ) . $after;
-				} elseif ( $show_last_sep ) echo $sep;
-			}
-			
 		} elseif ( is_search() ) {
 			if ( get_query_var( 'paged' ) ) {
 				$position += 1;
@@ -128,55 +101,21 @@ function breadcrumbs() {
 			elseif ( $show_last_sep ) echo $sep;
 
 		} elseif ( is_single() && ! is_attachment() ) {
-			if ( get_post_type() == 'products' ) {
-				/* $cat = get_taxonomy("equipment-category"); $catID = $cat[0]->cat_ID;
-				$parents = get_ancestors( $catID, 'equipment-category' );
-				$parents = array_reverse( $parents );
-				print_r($parents); */
-				
-				//$parents[] = $catID;
-				/* foreach ( $parents as $cat ) {
-					$position += 1;
-					if ( $position > 1 ) echo $sep;
-					echo sprintf( $link, get_category_link( $cat ), get_cat_name( $cat ), $position );
-				} */
-				/* $parents = get_ancestors( get_query_var('cat'), 'equipment-category' );
-				foreach ( array_reverse( $parents ) as $cat ) {
-					$position += 1;
-					if ( $position > 1 ) echo $sep;
-					echo sprintf( $link, get_category_link( $cat ), get_cat_name( $cat ), $position );
-				} */
 
-				$parent_page_id = pll_get_post(160);
-				$parent_page_title = get_the_title($parent_page_id);
-				$parent_page_url = get_permalink($parent_page_id);
+			$parent_page_url = home_url();
+			$types = [
+				[ "services", "Services" ],
+				[ "brands", "Brands" ]
+			];
 
-				echo $sep . sprintf( $link, $parent_page_url, $parent_page_title, $position );
-
-				$position += 1;
-
-				$categories = get_the_terms(get_the_ID(), "products-category");
-
-				foreach ( $categories as $cat ) {
-					$position += 1;
-					if ( $position > 1 ) echo $sep;
-					echo sprintf( $link, get_term_link($cat->term_id), $cat->name, $position );
+			for ($index = 0; $index < count($types); $index++) { 
+				if ( get_post_type() == $types[$index][0] ) {
+					echo $sep . sprintf( $link, $parent_page_url . "#" . $types[$index][0], $types[$index][1], $position );
 				}
-
-				$position += 1;
-				$post_type = get_post_type_object( get_post_type() );
-				if($post->post_parent != 0) {
-					$parent_post = pll_get_post($post->post_parent);
-					echo $sep;
-					echo sprintf( $link, get_permalink( $parent_post->ID ), get_the_title($parent_post->ID), $position ); 
-				}
-				
-				if ( $show_current ) echo $sep . $before . get_the_title() . $after;
-				elseif ( $show_last_sep ) echo $sep;
-			} else {
-				if ( $show_current ) echo $sep . $before . get_the_title() . $after;
-				elseif ( $show_last_sep ) echo $sep;
 			}
+			
+			if ( $show_current ) echo $sep . $before . get_the_title() . $after;
+			elseif ( $show_last_sep ) echo $sep;
 
 		} elseif ( is_post_type_archive() ) {
 			$post_type = get_post_type_object( get_post_type() );
