@@ -1,0 +1,16 @@
+{
+	"name": "acf/price-factors",
+	"title": "Price Factors",
+	"description": "What moves the final price: a four-card grid with an icon, a title and a short explanation per factor.",
+	"category": "fixspark",
+	"icon": "info-outline",
+	"keywords": ["pricing", "factors", "price", "explanation"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "price-factors.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
