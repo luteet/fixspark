@@ -1,0 +1,16 @@
+{
+	"name": "acf/about-scope",
+	"title": "About Scope",
+	"description": "The two-card scope section on the About page. Each card has a fixed intro (eyebrow, title, text) followed by flexible content blocks: service list, custom list, checklist, price note and link.",
+	"category": "fixspark",
+	"icon": "editor-ul",
+	"keywords": ["about", "scope", "services", "residential", "commercial", "flexible"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "about-scope.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
