@@ -253,10 +253,17 @@
 	// .guide-card__text
 
 	&__text {
+		display: -webkit-box;
+		
 		font-size: var(--text-sm);
 		line-height: 1.6;
 
 		color: var(--fg-2);
+		text-overflow: ellipsis;
+		overflow: hidden;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		-webkit-box-orient: vertical;
 	}
 
 	// .guide-card__meta — pushed to the bottom so dates line up across a row
