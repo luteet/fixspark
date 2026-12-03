@@ -1,0 +1,16 @@
+{
+	"name": "acf/about-story",
+	"title": "About Story",
+	"description": "The story section on the About page: a photo with caption, narrative paragraphs and a grid of key numbers.",
+	"category": "fixspark",
+	"icon": "groups",
+	"keywords": ["about", "story", "crew", "stats", "company"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "about-story.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
