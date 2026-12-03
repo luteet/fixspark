@@ -69,31 +69,73 @@ function get_html_link($link, $arguments = false) {
 
 }
 
+/**
+ * Get a navigation menu as a tree of items.
+ *
+ * Top-level items are returned as a flat list, each with a `children` array
+ * holding its submenu items (recursively). Every item keeps the shape
+ * `title` / `url` / `is_current` / `children`.
+ *
+ * @param string $menu_name Menu name or slug.
+ * @return array
+ */
 function get_nav_menu($menu_name) {
-    $menu_items_array = [];
+	$menu_items_array = [];
 
-    $menu = wp_get_nav_menu_object($menu_name);
-    if (!$menu) {
-        return $menu_items_array;
-    }
+	$menu = wp_get_nav_menu_object($menu_name);
+	if (!$menu) {
+		return $menu_items_array;
+	}
 
-    $menu_items = wp_get_nav_menu_items($menu->term_id);
-    if (!$menu_items) {
-        return $menu_items_array;
-    }
+	$menu_items = wp_get_nav_menu_items($menu->term_id);
+	if (!$menu_items) {
+		return $menu_items_array;
+	}
 
-    foreach ($menu_items as $item) {
+	$current_object_id = (int) get_queried_object_id();
 
-		$is_current = ($item->object_id == get_queried_object_id());
+	$items_by_id = [];
 
-        $menu_items_array[] = [
-            'title' => $item->title,
-            'url' => $item->url,
-			"is_current" => $is_current
-        ];
-    }
+	foreach ($menu_items as $item) {
+		$item_id = (int) $item->ID;
 
-    return $menu_items_array;
+		$items_by_id[$item_id] = [
+			'title'      => $item->title,
+			'url'        => $item->url,
+			'is_current' => ((int) $item->object_id === $current_object_id),
+			'parent_id'  => (int) $item->menu_item_parent,
+			'children'   => [],
+		];
+	}
+
+	// Group items by parent, keeping the menu order. Items pointing to a parent
+	// that is not part of this menu are treated as top-level.
+	$children_by_parent = [];
+
+	foreach ($items_by_id as $item_id => $item) {
+		$parent_id = $item['parent_id'];
+
+		if (0 !== $parent_id && isset($items_by_id[$parent_id])) {
+			$children_by_parent[$parent_id][] = $item_id;
+		} else {
+			$children_by_parent[0][] = $item_id;
+		}
+	}
+
+	// Recursively attach children, so nested levels resolve in any depth.
+	$build_tree = function ($parent_id) use (&$build_tree, $children_by_parent, &$items_by_id) {
+		$branch = [];
+
+		foreach ($children_by_parent[$parent_id] ?? [] as $item_id) {
+			$items_by_id[$item_id]['children'] = $build_tree($item_id);
+			unset($items_by_id[$item_id]['parent_id']);
+			$branch[] = $items_by_id[$item_id];
+		}
+
+		return $branch;
+	};
+
+	return $build_tree(0);
 }
 
 function get_block_field($field) {
