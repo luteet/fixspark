@@ -27,8 +27,10 @@ $book_label = "Book service";
 $price_note = get_field("services_note", "option");
 
 $case = get_field("hero_case");
+$guide = get_field("hero_guide");
+$last_item = get_field("hero_last_item");
 
-if(get_field("hero_last_case")) {
+if($last_item == "Case") {
 	$last_post = get_posts([
 		'numberposts' => 1,
 		'post_type'   => 'cases',
@@ -37,6 +39,18 @@ if(get_field("hero_last_case")) {
 
 	if($last_post) {
 		$case = $last_post->ID;
+	}
+}
+
+if($last_item == "Guide") {
+	$last_post = get_posts([
+		'numberposts' => 1,
+		'post_type'   => 'post',
+		'post_status' => 'publish',
+	])[0];
+
+	if($last_post) {
+		$guide = $last_post->ID;
 	}
 }
 
@@ -115,6 +129,44 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 					<?= $caption ?>
 				</figcaption>
 			</figure>
+		<?php } elseif($guide) { ?>
+		<?php 
+			$categories = [];
+
+			foreach (get_the_category($guide) as $category) {
+				if ('uncategorized' === $category->slug) {
+					continue;
+				}
+
+				$categories[] = $category->name;
+			}
+		?>
+			<a class="page-hero__feature" href="<?= get_permalink($guide) ?>">
+				<span class="page-hero__feature-media">
+					<?= get_image(get_post_thumbnail_id($guide), "1536x1536") ?>
+				</span>
+				<span class="page-hero__feature-body">
+					<span class="page-hero__feature-label">Featured guide</span>
+					<span class="page-hero__feature-title">
+						<?= get_the_title($guide) ?>
+					</span>
+					<span class="page-hero__feature-text">
+						<?= get_the_excerpt($guide) ?>
+					</span>
+					<?php 
+						$reading_time = fixspark_reading_time_label($guide);
+					?>
+					<span class="page-hero__feature-meta">
+						<?php if($categories) { ?>
+							<span>
+								<?= $categories[0] ?>
+							</span>
+							<span aria-hidden="true">·</span>
+						<?php } ?>
+						<span><?= $reading_time ?></span>
+					</span>
+				</span>
+			</a>
 		<?php } ?>
 	</div>
 </section>
