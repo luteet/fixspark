@@ -79,11 +79,11 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 			<ul class="services__list">
 				<?php foreach ($services as $index => $service) : ?>
 					<?php
-						$is_commercial    = (bool) get_field('commercial', $service->ID);
+						$is_commercial    = (bool) get_field('commercial', $service);
 						$diagnostic_group = $is_commercial ? $commercial_diagnostic : $diagnostic;
 						$diagnostic_price = is_array($diagnostic_group) && isset($diagnostic_group['price']) ? trim((string) $diagnostic_group['price']) : '';
 						$diagnostic_old   = is_array($diagnostic_group) && isset($diagnostic_group['price_old']) ? trim((string) $diagnostic_group['price_old']) : '';
-						$repairs_from     = trim((string) get_field('price_from', $service->ID));
+						$repairs_from     = trim((string) get_field('price_from', $service));
 					?>
 					<li class="services__item">
 						<a class="services__link<?= 0 === $index ? ' is-active' : '' ?>" href="<?= esc_url(get_permalink($service)) ?>">
