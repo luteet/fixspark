@@ -18,96 +18,7 @@ require_once ("includes/frontend.php");
 
 // --- THEME ---
 
-add_theme_support('custom-logo');
-add_theme_support('post-thumbnails');
-add_theme_support('title-tag');
-add_filter( 'excerpt_more', fn() => '...' );
-
-// Load the built frontend stylesheet into the editor canvas so block previews match the site.
-add_theme_support('editor-styles');
-
-// Block editor only: the stylesheet is passed through the editor settings instead of
-// add_editor_style(), which would also inject it into the classic editor.
-add_filter('block_editor_settings_all', 'fixspark_editor_canvas_styles');
-
-// The frontend bundle normalizes headings, so the post title needs its own editor styles.
-add_filter('block_editor_settings_all', 'fixspark_editor_title_styles');
-
-function fixspark_editor_title_styles($settings)
-{
-	$settings['styles'][] = [
-		'css' => '
-			.wp-block-post-title {
-				font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
-				font-size: clamp(32px, 3.4vw, 48px);
-				font-weight: var(--weight-bold, 700);
-				line-height: 1.1;
-				letter-spacing: -0.02em;
-
-				margin: 24px 0 28px;
-			}
-
-			.acf-block-component:not(:first-child) {
-				margin-top: 16px;
-			}
-
-			.acf-block-component:last-of-type {
-				margin-bottom: 32px;
-			}
-
-			.acf-block-empty {
-				padding: 24px;
-
-				background: var(--surface-alt);
-				border: 1px dashed var(--border-strong);
-				border-radius: var(--radius-md);
-
-				text-align: center;
-			}
-
-			.acf-block-empty__title {
-				margin: 0 0 8px;
-
-				font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
-				font-size: 18px;
-				font-weight: 600;
-
-				color: var(--fg);
-			}
-
-			.acf-block-empty__text {
-				max-width: 60ch;
-				margin: 0 auto;
-
-				font-size: var(--text-xs, 13px);
-				line-height: 1.5;
-
-				color: var(--fg-2);
-			}
-		',
-	];
-
-	return $settings;
-}
-
-/**
- * Add the compiled frontend stylesheet to the block editor canvas.
- *
- * The stylesheet goes first in the settings list so its `@import` stays at the top
- * of the editor stylesheet and the styles below it can still override it.
- *
- * @param array $settings Block editor settings.
- * @return array
- */
-function fixspark_editor_canvas_styles($settings)
-{
-	array_unshift($settings['styles'], [
-		'css' => sprintf('@import url("%s");', ASSETS_URI . 'css/style.min.css?v=' . ASSETS_VERSION),
-	]);
-
-	return $settings;
-}
-
+require_once ("includes/theme-setup.php");
 
 // --- /THEME ---
 
@@ -119,6 +30,22 @@ require_once ("includes/utilities.php");
 require_once ("includes/images.php");
 
 // --- /UTILITIES ---
+
+
+
+// --- ARTICLE TOC ---
+
+require_once ("includes/article-toc.php");
+
+// --- /ARTICLE TOC ---
+
+
+
+// --- READING TIME ---
+
+require_once ("includes/reading-time.php");
+
+// --- /READING TIME ---
 
 
 
@@ -165,13 +92,41 @@ require_once ("includes/editor-links.php");
 
 // --- DISABLING GUTENBERG CSS ---
 
-function remove_wp_block_library_css(){
-	wp_dequeue_style( 'wp-block-library' );
-	wp_dequeue_style( 'wp-block-library-theme' );
-	wp_dequeue_style( 'global-styles' );
+/**
+ * Remove the block editor styles from the frontend.
+ *
+ * This is a classic theme: markup and styles come from the compiled `layout`
+ * bundle, so the default block stylesheets only fight with it. Core block styles
+ * are enqueued on `wp_enqueue_scripts`, while global (theme.json) styles can also
+ * be enqueued late on `wp_footer`, hence the second pass.
+ *
+ * @return void
+ */
+function fixspark_remove_block_styles()
+{
+	$handles = [
+		'wp-block-library',
+		'wp-block-library-theme',
+		'classic-theme-styles',
+		'global-styles',
+		'core-block-supports',
+	];
+
+	foreach ($handles as $handle) {
+		wp_dequeue_style($handle);
+	}
+
+	// Per-block stylesheets (`wp-block-paragraph`, `wp-block-navigation`, ...) are
+	// enqueued only when the matching block renders, so they are matched by prefix.
+	foreach ((array) wp_styles()->queue as $handle) {
+		if (0 === strpos($handle, 'wp-block-')) {
+			wp_dequeue_style($handle);
+		}
+	}
 }
 
-add_action( 'wp_enqueue_scripts', 'remove_wp_block_library_css', 100 );
+add_action('wp_enqueue_scripts', 'fixspark_remove_block_styles', 100);
+add_action('wp_footer', 'fixspark_remove_block_styles', 10);
 
 // --- /DISABLING GUTENBERG CSS ---
 
