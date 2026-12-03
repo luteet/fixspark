@@ -1,0 +1,16 @@
+{
+	"name": "acf/guides",
+	"title": "Guides",
+	"description": "The guides index: published posts with a featured image as a three-column card grid, with category topic, reading time and server-side pagination.",
+	"category": "fixspark",
+	"icon": "book-alt",
+	"keywords": ["guides", "posts", "blog", "list", "pagination"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "guides.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}
