@@ -25,7 +25,7 @@ $items = get_field('faq_items');
 
 $eyebrow   = get_field('faq_eyebrow', 'option');
 $title     = get_block_field('faq_title');
-$all_label = get_field('faq_all_label', 'option');
+//get_field('faq_all_label', 'option');
 $all_page  = (int) get_field('faq_all_page', 'option');
 
 // The picked FAQ posts are the content of the section: without them it stays empty.
@@ -40,6 +40,8 @@ if (empty($items) || !is_array($items)) {
 }
 
 $faq_posts = [];
+$faq_count = wp_count_posts('faq')->publish;
+$all_label = "All {$faq_count} questions and answers";
 
 foreach ($items as $item) {
 	$faq_id = is_object($item) ? (int) $item->ID : (int) $item;
