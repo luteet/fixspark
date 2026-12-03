@@ -12,11 +12,11 @@ function breadcrumbs() {
 	$text['page']     = 'Page %s';
 	$text['cpage']    = 'Comment page %s';
 
-	$wrap_before    = '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol class="breadcrumbs__list">';
-	$wrap_after     = '</ol></nav>';
+	$wrap_before    = '<nav class="breadcrumbs" aria-label="Breadcrumb">';
+	$wrap_after     = '</nav>';
 	$sep            = '';
-	$before         = '<li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">';
-	$after          = '</span></li>';
+	$before         = '<span class="breadcrumbs__current" aria-current="page">';
+	$after          = '</span>';
 
 	$show_on_home   = 0;
 	$show_home_link = 1;
@@ -26,9 +26,9 @@ function breadcrumbs() {
 
 	global $post;
 	$home_url       = home_url('/');
-	$link           = '<li class="breadcrumbs__item">';
+	$link           = '';
 	$link          	.= '<a class="breadcrumbs__link" href="%1$s">%2$s</a>';
-	$link          	.= '</li>';
+	$link          	.= '';
 	$parent_id      = ( $post ) ? $post->post_parent : '';
 	$home_link      = sprintf( $link, $home_url, $text['home'], 1 );
 
@@ -107,6 +107,10 @@ function breadcrumbs() {
 				[ "services", "Services" ],
 				[ "brands", "Brands" ]
 			];
+
+			if ( get_post_type() == "post" ) {
+				echo $sep . sprintf( $link, get_permalink(677), "Guides", $position );
+			}
 
 			for ($index = 0; $index < count($types); $index++) { 
 				if ( get_post_type() == $types[$index][0] ) {
