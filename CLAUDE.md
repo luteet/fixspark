@@ -186,7 +186,8 @@ themes/fixspark/
 выводится коротко — текущая цена по имени поля, `[[diagnostic_old]]` — старая.
 Синтаксис — `[[путь]]` или `[[путь|фильтр|фильтр]]`; путь идёт от полей страницы настроек
 `Theme`, точка — вложенность (`advantages.0.advantage_text`). Алиасы: `phone`, `address`,
-`hours`. Виртуальные токены: `year`, `site_name`, `site_url`. Фильтры: `money` (`$` перед
+`hours`. Виртуальные токены: `year`, `site_name`, `site_url`, `phone_tel` (готовая ссылка
+`tel:+1…` из `contacts_phone`: только цифры + префикс `+1`). Фильтры: `money` (`$` перед
 числом), `tel` (`tel:` + цифры), `upper`, `lower`, `br` (`nl2br`), `raw` (без `esc_html`).
 Неизвестный токен остаётся в тексте как есть. `{{ }}` не использовать: `tag_wrapper()` в
 `includes/utilities.php` превращает их в `<strong>`/`</strong>`. Замена работает через

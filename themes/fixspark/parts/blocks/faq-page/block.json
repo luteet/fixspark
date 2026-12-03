@@ -1,0 +1,16 @@
+{
+	"name": "acf/faq-page",
+	"title": "FAQ Page",
+	"description": "The full FAQ directory: topic tabs with live counts, a search field, an accordion list of published FAQ items and server-side pagination.",
+	"category": "fixspark",
+	"icon": "editor-help",
+	"keywords": ["faq", "questions", "search", "filter", "pagination", "accordion"],
+	"acf": {
+		"blockVersion": 3,
+		"renderTemplate": "faq-page.php",
+		"hideFieldsInSidebar": true
+	},
+	"supports": {
+		"align": false
+	}
+}

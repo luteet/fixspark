@@ -22,6 +22,7 @@ function theme_add_scripts()
 	wp_enqueue_script("libs", ASSETS_URI . "js/libs.min.js", [], ASSETS_VERSION, true);
 	wp_enqueue_script("main", ASSETS_URI . "js/main.js", [], ASSETS_VERSION, true);
 
-	// Theme-owned script: lives in `js/`, not in the generated `assets/` copy.
+	// Theme-owned scripts: live in `js/`, not in the generated `assets/` copy.
 	wp_enqueue_script("guides-pagination", THEME_URI . "/js/guides-pagination.js", [], ASSETS_VERSION, true);
+	wp_enqueue_script("faq-page", THEME_URI . "/js/faq-page.js", [], ASSETS_VERSION, true);
 }
