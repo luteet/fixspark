@@ -1,6 +1,6 @@
 <?php 
 
-define("ASSETS_VERSION", "1.0.21");
+define("ASSETS_VERSION", "1.0.22");
 
 function add_type_attribute($tag, $handle, $src) {
 
@@ -23,5 +23,5 @@ function theme_add_scripts()
 	wp_enqueue_script("main", ASSETS_URI . "js/main.js", [], ASSETS_VERSION, true);
 
 	// Theme-owned script: lives in `js/`, not in the generated `assets/` copy.
-	wp_enqueue_script("guides-pagination", THEME_URI . "js/guides-pagination.js", [], ASSETS_VERSION, true);
+	wp_enqueue_script("guides-pagination", THEME_URI . "/js/guides-pagination.js", [], ASSETS_VERSION, true);
 }

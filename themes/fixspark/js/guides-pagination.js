@@ -63,7 +63,7 @@
 		function scrollToGrid() {
 			grid.scrollIntoView({
 				block: "start",
-				behavior: reduceMotion ? "auto" : "smooth"
+				behavior: "instant"
 			});
 		}
 
