@@ -1,5 +1,27 @@
 	<?php 
 		$custom_logo_url = wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'full' );
+
+		$nav = get_nav_menu("Header");
+
+		$phone      = trim((string) get_field('contacts_phone', 'option'));
+		$phone_href = fixspark_token_tel($phone);
+
+		$services = get_posts([
+			'post_type'   => 'services',
+			'numberposts' => -1,
+			'post_status' => 'publish',
+			'orderby'     => ['menu_order' => 'ASC', 'date' => 'ASC'],
+		]);
+
+		$brands = get_posts([
+			'post_type'   => 'brands',
+			'numberposts' => -1,
+			'post_status' => 'publish',
+			'orderby'     => ['menu_order' => 'ASC', 'date' => 'ASC'],
+		]);
+
+		$diagnostic            = get_field('diagnostic', 'option');
+		$commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 	?>
 
 		<header class="header" id="site-header">
@@ -21,367 +43,134 @@
 				<nav class="header__nav" id="site-nav" aria-label="Primary">
 					<div class="header__nav-body">
 						<ul class="header__nav-list">
-							<li class="header__nav-item--has-dropdown">
-								<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
-									Services
-									<svg width="12" height="12" aria-hidden="true" focusable="false">
-										<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-									</svg>
-								</button>
+							<?php if(!empty($services)) { ?>
+								<li class="header__nav-item--has-dropdown">
+									<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
+										Services
+										<svg width="12" height="12" aria-hidden="true" focusable="false">
+											<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+										</svg>
+									</button>
 
-								<div class="header__dropdown" id="services-menu">
-									<div class="header__dropdown-inner">
-										<ul class="header__dropdown-list">
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Refrigerator repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#refrigerator" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Refrigerator repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Washer repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#washer" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Washer repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Dryer repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#dryer" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Dryer repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Oven repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#oven" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Oven repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Stove & cooktop repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#stove" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Stove & cooktop repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Dishwasher repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#dishwasher" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Dishwasher repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Ice maker repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#ice-maker" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Ice maker repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Freezer repair">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#freezer" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Freezer repair</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./service.html" data-service="Commercial kitchen equipment">
-													<span class="header__dropdown-icon" aria-hidden="true">
-														<svg width="18" height="18" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#commercial-kitchen" />
-														</svg>
-													</span>
-													<span class="header__dropdown-text">
-														<span class="header__dropdown-name">Commercial kitchen equipment</span>
-													</span>
-													<span class="header__dropdown-arrow" aria-hidden="true">
-														<svg width="16" height="16" aria-hidden="true" focusable="false">
-															<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-														</svg>
-													</span>
-												</a>
-											</li>
-										</ul>
+									<div class="header__dropdown" id="services-menu">
+										<div class="header__dropdown-inner">
+											<ul class="header__dropdown-list">
+												<?php foreach ($services as $index => $service) { ?>
+												<?php $title = get_the_title($service) ?>
+													<li>
+														<a class="header__dropdown-link" href="<?= get_permalink($service) ?>" data-service="<?= $title ?>">
+															<span class="header__dropdown-text">
+																<span class="header__dropdown-name">
+																	<?= $title ?>
+																</span>
+															</span>
+															<span class="header__dropdown-arrow" aria-hidden="true">
+																<svg width="16" height="16" aria-hidden="true" focusable="false">
+																	<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+																</svg>
+															</span>
+														</a>
+													</li>
+												<?php } ?>
+											</ul>
 
-										<div class="header__dropdown-footer">
-											<span class="header__dropdown-note">Diagnostic <b>$70</b> <s class="price-was">$89</s> · Commercial <b>$119</b> <s class="price-was">$149</s>, both credited toward the repair</span>
-											<a class="header__dropdown-more" href="./pricing.html">All services and ranges</a>
+											<div class="header__dropdown-footer">
+												<span class="header__dropdown-note">Diagnostic <b>$<?= $diagnostic["price"] ?></b> <s class="price-was">$<?= $diagnostic["price_old"] ?></s> · Commercial <b>$<?= $commercial_diagnostic["price"] ?></b> <s class="price-was">$<?= $commercial_diagnostic["price_old"] ?></s>, both credited toward the repair</span>
+												<a class="header__dropdown-more" href="<?= get_permalink(566) ?>">All services and ranges</a>
+											</div>
 										</div>
 									</div>
-								</div>
-							</li>
-							<li class="header__nav-item--has-dropdown">
-								<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="brands-menu">
-									Brands
-									<svg width="12" height="12" aria-hidden="true" focusable="false">
-										<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-									</svg>
-								</button>
+								</li>
+							<?php } ?>
+							<?php if(!empty($brands)) { ?>
+								<li class="header__nav-item--has-dropdown">
+									<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="brands-menu">
+										Brands
+										<svg width="12" height="12" aria-hidden="true" focusable="false">
+											<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+										</svg>
+									</button>
 
-								<div class="header__dropdown header__dropdown--brands" id="brands-menu">
-									<div class="header__dropdown-inner">
-										<ul class="header__dropdown-list header__dropdown-list--brands">
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Sub-Zero</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Wolf</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Thermador</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Viking</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Miele</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Gaggenau</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Dacor</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">JennAir</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Bosch</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Cove</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">LG</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Samsung</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">GE</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Whirlpool</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">KitchenAid</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Maytag</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Frigidaire</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Kenmore</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">ASKO</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Fisher & Paykel</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Bertazzoni</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">BlueStar</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Monogram</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">DCS</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">U-Line</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="brand.html">
-													<span class="header__dropdown-name">Café</span>
-												</a>
-											</li>
-										</ul>
+									<div class="header__dropdown header__dropdown--brands" id="brands-menu">
+										<div class="header__dropdown-inner">
+											<ul class="header__dropdown-list header__dropdown-list--brands">
+												<?php foreach ($brands as $index => $brand) { ?>
+													<li>
+														<a class="header__dropdown-link" href="<?= get_permalink($brand) ?>">
+															<span class="header__dropdown-name">
+																<?= get_the_title($brand) ?>
+															</span>
+															<span class="header__dropdown-arrow" aria-hidden="true">
+																<svg width="16" height="16" aria-hidden="true" focusable="false">
+																	<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+																</svg>
+															</span>
+														</a>
+													</li>
+												<?php } ?>
+											</ul>
 
-										<div class="header__dropdown-footer">
-											<span class="header__dropdown-note">26 brands · factory parts matched to the model</span>
-											<a class="header__dropdown-more" href="./#brands">All brands we repair</a>
+											<div class="header__dropdown-footer">
+												<span class="header__dropdown-note"><?= wp_count_posts('brands')->publish ?> brands · factory parts matched to the model</span>
+												<a class="header__dropdown-more" href="<?= home_url() ?>/#brands">All brands we repair</a>
+											</div>
 										</div>
 									</div>
-								</div>
-							</li>
-							<li><a href="./pricing.html">Pricing</a></li>
-							<li><a href="./repairs.html">Repairs</a></li>
-							<li><a href="./guides.html">Guides</a></li>
-							<li><a href="./#areas">Areas</a></li>
-							<li class="header__nav-item--has-dropdown">
-								<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="about-menu">
-									About
-									<svg width="12" height="12" aria-hidden="true" focusable="false">
-										<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
-									</svg>
-								</button>
+								</li>
+							<?php } ?>
+							<?php foreach ($nav as $item) { ?>
+								<?php if(empty($item["children"])) { ?>
+									<li>
+										<a 
+											href="<?= $item["url"] ?><?= $item["anchor"] ? "#".$item["anchor"] : "" ?>"
+											<?= $item["is_current"] ? " aria-current=\"page\"" : "" ?>
+										>
+											<?= $item["title"] ?>
+										</a>
+									</li>
+								<?php } else { ?>
+									<li class="header__nav-item--has-dropdown">
+										<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="<?= sanitize_title($item["title"]) ?>-menu">
+											<?= $item["title"] ?>
+											<svg width="12" height="12" aria-hidden="true" focusable="false">
+												<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+											</svg>
+										</button>
 
-								<div class="header__dropdown header__dropdown--compact" id="about-menu">
-									<div class="header__dropdown-inner">
-										<ul class="header__dropdown-list header__dropdown-list--compact">
-											<li>
-												<a class="header__dropdown-link" href="./about.html">
-													<span class="header__dropdown-name">About Us</span>
-												</a>
-											</li>
-											<li>
-												<a class="header__dropdown-link" href="./faq.html">
-													<span class="header__dropdown-name">FAQ</span>
-												</a>
-											</li>
-										</ul>
-									</div>
-								</div>
-							</li>
-							<li class="header__nav-item--mobile"><a href="tel:+16195550142">Call (619) 555-0142</a></li>
+										<div class="header__dropdown header__dropdown--compact" id="<?= sanitize_title($item["title"]) ?>-menu">
+											<div class="header__dropdown-inner">
+												<ul class="header__dropdown-list header__dropdown-list--compact">
+													<?php foreach ($item["children"] as $sub_item) { ?>
+														<li>
+															<a 
+																class="header__dropdown-link" 
+																href="<?= $sub_item["url"] ?><?= $sub_item["anchor"] ? "#".$sub_item["anchor"] : "" ?>"
+																<?= $sub_item["is_current"] ? " aria-current=\"page\"" : "" ?>
+															>
+																<span class="header__dropdown-name">
+																	<?= $sub_item["title"] ?>
+																</span>
+															</a>
+														</li>
+													<?php } ?>
+												</ul>
+											</div>
+										</div>
+									</li>
+								<?php } ?>
+							<?php } ?>
+							
+							<li class="header__nav-item--mobile"><a href="tel:<?= $phone_href ?>">Call <?= $phone ?></a></li>
 							<li class="header__nav-item--mobile"><a href="#book">Book a visit</a></li>
 						</ul>
 					</div>
 				</nav>
 
 				<div class="header__actions">
-					<a class="header__phone" href="tel:+16195550142">(619) 555-0142</a>
-					<a class="button button--call button--header" href="tel:+16195550142">Call now</a>
+					<a class="header__phone" href="tel:<?= $phone_href ?>">
+						<?= $phone ?>
+					</a>
+					<a class="button button--call button--header" href="tel:<?= $phone_href ?>">Call now</a>
 					<button class="header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
 						<span></span>
 					</button>
