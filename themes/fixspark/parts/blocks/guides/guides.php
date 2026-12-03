@@ -34,6 +34,16 @@ $title    = get_block_field('guides_title');
 $lead     = get_block_field('guides_lead');
 $per_page = (int) get_block_field('guides_per_page');
 
+if (empty($title)) {
+	if ($is_editor) {
+		get_template_part('parts/blocks/empty-state', null, [
+			'fields' => 'Title',
+		]);
+	}
+
+	return;
+}
+
 // Structural default: the layout lists six guides per page.
 if ($per_page < 1) {
 	$per_page = 6;
