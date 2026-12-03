@@ -33,7 +33,8 @@
     },
     "styles": {
         "typography": {
-            "fontFamily": "var(--wp--preset--font-family--inter)"
+            "fontFamily": "var(--wp--preset--font-family--inter)",
+            "lineHeight": 1.5
         }
     }
 }
