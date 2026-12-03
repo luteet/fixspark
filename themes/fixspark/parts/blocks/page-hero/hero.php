@@ -121,7 +121,12 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 			$brand = get_field("brand", $case);
 			$repair_price = "$" . get_field("repair_price", $case) ?: "0";
 
-			$caption = join(" · ", [get_the_title($location), get_the_title($brand), $repair_price]);
+			$caption_array = [];
+			$caption_array[] = get_the_title($location);
+			if($brand) $caption_array[] = get_the_title($brand);
+			$caption_array[] = $repair_price;
+
+			$caption = join(" · ", $caption_array);
 		?>
 			<figure class="page-hero__media">
 				<?= get_image(get_post_thumbnail_id( $case )) ?>

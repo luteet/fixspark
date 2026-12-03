@@ -1,10 +1,11 @@
+@forward "../../components/price";
+
 .about-story {
 	// .about-story__layout
 
 	&__layout {
 		display: grid;
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		align-items: start;
 
 		gap: clamp(32px, 5vw, 64px);
 
@@ -47,6 +48,9 @@
 	// .about-story__body
 
 	&__body {
+		display: flex;
+		flex-direction: column;
+
 		min-width: 0;
 		max-width: 62ch;
 	}
@@ -54,12 +58,14 @@
 	// .about-story__text
 
 	&__text {
+		flex-grow: 1;
+
 		font-size: var(--text-md);
 		line-height: 1.7;
 
 		color: var(--fg-2);
 
-		& + & {
+		> p + p {
 			margin-top: var(--space-4);
 		}
 	}
@@ -102,6 +108,10 @@
 		font-variant-numeric: tabular-nums;
 
 		color: var(--fg);
+
+		del {
+			@extend .price-was;
+		}
 	}
 
 	// .about-story__stat-label
