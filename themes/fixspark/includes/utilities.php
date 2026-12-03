@@ -102,6 +102,7 @@ function get_nav_menu($menu_name) {
 		$items_by_id[$item_id] = [
 			'title'      => $item->title,
 			'url'        => $item->url,
+			'anchor'     => get_field("anchor", $item),
 			'is_current' => ((int) $item->object_id === $current_object_id),
 			'parent_id'  => (int) $item->menu_item_parent,
 			'children'   => [],
