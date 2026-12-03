@@ -17,7 +17,7 @@
  *   Anything else is an ACF field name on the Theme options page. Dots dive into
  *   values: `[[advantages.0.advantage_text]]`. Short aliases: `[[phone]]`,
  *   `[[address]]`, `[[hours]]`. Virtual tokens: `[[year]]`, `[[site_name]]`,
- *   `[[site_url]]`.
+ *   `[[site_url]]`, `[[phone_tel]]` (a ready-to-use `tel:` link for `[[phone]]`).
  *
  *   Filters: money, tel, upper, lower, br, raw.
  *
@@ -76,6 +76,35 @@ function fixspark_token_price($price)
 }
 
 /**
+ * Build a dialable `tel:` URI from a stored phone number.
+ *
+ * Digits only, with the US country code prepended: `(619) 555-0142` becomes
+ * `tel:+16195550142`. A number that already starts with the country code is
+ * not prefixed twice.
+ *
+ * @param mixed $phone Raw stored phone value.
+ * @return string|null Null when the number has no digits, so the token stays visible.
+ */
+function fixspark_token_tel($phone)
+{
+    if (!is_scalar($phone)) {
+        return null;
+    }
+
+    $digits = preg_replace('/\D+/', '', (string) $phone);
+
+    if ('' === $digits) {
+        return null;
+    }
+
+    if (11 === strlen($digits) && '1' === $digits[0]) {
+        $digits = substr($digits, 1);
+    }
+
+    return '+1' . $digits;
+}
+
+/**
  * Resolve a token path to its raw value.
  *
  * @param string $path Token path, e.g. `diagnostic`, `diagnostic_old`, `advantages.0.advantage_text`.
@@ -90,6 +119,8 @@ function fixspark_token_value($path)
             return get_bloginfo('name');
         case 'site_url':
             return home_url('/');
+        case 'phone_full':
+            return fixspark_token_tel(fixspark_token_option('contacts_phone'));
     }
 
     $path = FS_TOKEN_ALIASES[$path] ?? $path;
