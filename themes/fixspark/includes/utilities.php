@@ -137,6 +137,46 @@ function fixspark_duration_label($value) {
 }
 
 /**
+ * Posts listed under "Keep reading".
+ *
+ * The editor picks them in the `more_guides` relationship field and the field
+ * order is kept. An empty field falls back to the latest published posts so the
+ * block is never blank. The post being viewed is always excluded.
+ *
+ * @param int $post_id Current post ID; defaults to the queried one.
+ * @return int[] Post IDs in display order.
+ */
+function fixspark_get_more_guides($post_id = 0) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+
+	$guides = [];
+
+	foreach ((array) get_field('more_guides', $post_id) as $guide) {
+		$guide_id = $guide instanceof WP_Post ? (int) $guide->ID : (int) $guide;
+
+		if ($guide_id > 0 && $guide_id !== $post_id) {
+			$guides[] = $guide_id;
+		}
+	}
+
+	$guides = array_values(array_unique($guides));
+
+	if ($guides) {
+		return $guides;
+	}
+
+	return get_posts([
+		'post_type' => 'post',
+		'post_status' => 'publish',
+		'posts_per_page' => 3,
+		'post__not_in' => [$post_id],
+		'fields' => 'ids',
+		'ignore_sticky_posts' => true,
+		'no_found_rows' => true,
+	]);
+}
+
+/**
 	* Format how long a case took to complete.
 	*
 	* The case field stores the number of days; an empty value or 0 means the job
