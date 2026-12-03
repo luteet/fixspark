@@ -1,15 +1,7 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-	<ol class="breadcrumbs__list">
-		<li class="breadcrumbs__item">
-			<a class="breadcrumbs__link" href="./">Home</a>
-		</li>
+	<a class="breadcrumbs__link" href="./">Home</a>
 @@if (typeof parent !== "undefined" && parent) {
-		<li class="breadcrumbs__item">
-			<a class="breadcrumbs__link" href="@@parent_href">@@parent</a>
-		</li>
+	<a class="breadcrumbs__link" href="@@parent_href">@@parent</a>
 }
-		<li class="breadcrumbs__item">
-			<span class="breadcrumbs__current" aria-current="page">@@current</span>
-		</li>
-	</ol>
+	<span class="breadcrumbs__current" aria-current="page">@@current</span>
 </nav>
