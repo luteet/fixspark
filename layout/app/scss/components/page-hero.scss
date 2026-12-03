@@ -418,10 +418,18 @@
 	// .page-hero__feature-text
 
 	&__feature-text {
+		display: -webkit-box;
+		
 		font-size: var(--text-sm);
 		line-height: 1.6;
 
 		color: var(--on-dark-muted);
+		
+		text-overflow: ellipsis;
+		overflow: hidden;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
 	}
 
 	// .page-hero__feature-meta
