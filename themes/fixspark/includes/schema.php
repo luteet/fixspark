@@ -144,18 +144,8 @@ function fixspark_schema_area_served() {
 	$add('AdministrativeArea', $county);
 	$add('City', get_field('areas_base_title', 'option'));
 
-	foreach ((array) get_field('areas_zones', 'option') as $zone) {
-		$page = is_array($zone) && isset($zone['page']) ? $zone['page'] : $zone;
-
-		if ($page instanceof WP_Post) {
-			$page_id = (int) $page->ID;
-		} else {
-			$page_id = (int) $page;
-		}
-
-		if ($page_id > 0) {
-			$add('City', get_the_title($page_id));
-		}
+	foreach (fixspark_area_page_ids() as $page_id) {
+		$add('City', get_the_title($page_id));
 	}
 
 	return apply_filters('fixspark_schema_area_served', $areas);
