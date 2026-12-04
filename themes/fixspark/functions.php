@@ -90,6 +90,14 @@ require_once ("includes/blocks.php");
 
 
 
+// --- FAQ JSON-LD ---
+
+require_once ("includes/faq-json-ld.php");
+
+// --- /FAQ JSON-LD ---
+
+
+
 // --- EDITOR ---
 
 require_once ("includes/editor-links.php");

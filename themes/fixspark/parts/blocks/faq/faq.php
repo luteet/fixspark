@@ -8,6 +8,10 @@
  * eyebrow, heading and the link to the full question directory come from Theme
  * options, because they are the same on every page that shows this section.
  *
+ * The same picked items also drive the FAQPage JSON-LD printed in the document
+ * <head> (includes/faq-json-ld.php). The relationship is stored in the block
+ * attributes, so the schema is built before this template runs.
+ *
  * Items are split into two independent columns: the first one takes the larger
  * half, so opening an answer never shifts the neighbouring column. The
  * accordion behaviour is handled by app/js/modules/faq-accordion.js and relies
