@@ -176,3 +176,11 @@ require_once ("includes/update-emails.php");
 require_once ("includes/cf7.php");
 
 // --- /CF7 ---
+
+
+// --- YOAST SEO ---
+
+// Remove the author sitemap from the Yoast sitemap index.
+require_once ("includes/yoast.php");
+
+// --- /YOAST SEO ---
