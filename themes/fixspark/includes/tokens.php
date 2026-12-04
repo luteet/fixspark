@@ -117,6 +117,8 @@ function fixspark_token_value($path)
             return date_i18n('Y');
         case 'site_name':
             return get_bloginfo('name');
+        case 'admin_email':
+            return get_bloginfo('admin_email');
         case 'site_url':
             return home_url('/');
         case 'phone_full':
