@@ -13,6 +13,8 @@
 
 	$advantages = explode("<br />", get_field("footer_advantages", "option"));
 	$advantages = implode(" · ", $advantages);
+
+	$legal = get_field("footer_legal", "option");
 ?>
 
 <footer class="footer">
@@ -86,10 +88,16 @@
 
 		<div class="footer__bottom">
 			<span><?= get_field("footer_copyright", "option") ?></span>
-			<nav class="footer__legal" aria-label="Legal">
-				<a class="footer__legal-link" href="./privacy.html">Privacy Policy</a>
-				<a class="footer__legal-link" href="./terms.html">Terms of Service</a>
-			</nav>
+			<?php if(!empty($legal)) { ?>
+				<nav class="footer__legal" aria-label="Legal">
+					<?php foreach ($legal as $item) { ?>
+						<?php $link = $item["link"] ?>
+						<?php if($link) { ?>
+							<?= get_html_link($link, ["class" => "footer__legal-link"]) ?>
+						<?php } ?>
+					<?php } ?>
+				</nav>
+			<?php } ?>
 			<span>
 				<?= $advantages ?>
 			</span>
