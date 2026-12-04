@@ -6,9 +6,10 @@
  * Base theme supports plus the styles that make the block editor canvas match
  * the frontend: the compiled bundle is injected through the editor settings and
  * the post title gets its own rules. Post types listed in
- * FIXSPARK_EDITOR_DEFAULT_POST_TYPES keep the plain WordPress editor: they get a
- * narrower canvas and load neither the frontend stylesheet nor the editor helper
- * scripts (see includes/editor-links.php).
+ * FIXSPARK_EDITOR_DEFAULT_POST_TYPES and pages using a template listed in
+ * FIXSPARK_EDITOR_DEFAULT_PAGE_TEMPLATES keep the plain WordPress editor: they
+ * get a narrower canvas and load neither the frontend stylesheet nor the editor
+ * helper scripts (see includes/editor-links.php).
  */
 
 if (!defined('ABSPATH')) {
@@ -96,10 +97,40 @@ function fixspark_editor_title_styles($settings)
 const FIXSPARK_EDITOR_DEFAULT_POST_TYPES = ['post'];
 
 /**
+ * Page templates that keep the plain WordPress editor, like the post types above.
+ *
+ * The value matches `_wp_page_template`, i.e. the path relative to the theme root.
+ */
+const FIXSPARK_EDITOR_DEFAULT_PAGE_TEMPLATES = ['pages/text-page.php'];
+
+/**
  * Canvas widths applied to the narrow post types, overriding the theme.json values.
  */
 const FIXSPARK_EDITOR_NARROW_CONTENT_SIZE = '760px';
 const FIXSPARK_EDITOR_NARROW_WIDE_SIZE = '1000px';
+
+/**
+ * True when a post keeps the plain editor: a listed post type or a page that
+ * uses one of the listed templates.
+ *
+ * @param int|WP_Post|null $post Post object, post ID or the current post.
+ * @return bool
+ */
+function fixspark_is_editor_default_post($post = null)
+{
+	$post = get_post($post);
+
+	if (!$post) {
+		return false;
+	}
+
+	if (in_array($post->post_type, FIXSPARK_EDITOR_DEFAULT_POST_TYPES, true)) {
+		return true;
+	}
+
+	return 'page' === $post->post_type
+		&& in_array(get_page_template_slug($post), FIXSPARK_EDITOR_DEFAULT_PAGE_TEMPLATES, true);
+}
 
 /**
  * Narrow the editor canvas for the configured post types.
@@ -143,9 +174,7 @@ function fixspark_editor_narrow_canvas($settings)
  */
 function fixspark_editor_canvas_styles($settings, $context = null)
 {
-	$post_type = $context->post->post_type ?? null;
-
-	if ($post_type && in_array($post_type, FIXSPARK_EDITOR_DEFAULT_POST_TYPES, true)) {
+	if (fixspark_is_editor_default_post($context->post ?? null)) {
 		return fixspark_editor_narrow_canvas($settings);
 	}
 

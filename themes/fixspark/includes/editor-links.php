@@ -8,8 +8,9 @@
  * page, so a small script opens canvas links in a new browser tab instead. The
  * markup stays untouched and the site is unaffected.
  *
- * Post types listed in FIXSPARK_EDITOR_DEFAULT_POST_TYPES keep the plain editor
- * and do not get the script.
+ * Post types listed in FIXSPARK_EDITOR_DEFAULT_POST_TYPES and pages listed in
+ * FIXSPARK_EDITOR_DEFAULT_PAGE_TEMPLATES keep the plain editor and do not get
+ * the script (see includes/theme-setup.php).
  */
 
 if (!defined('ABSPATH')) {
@@ -29,9 +30,11 @@ function fixspark_enqueue_editor_links()
         return;
     }
 
-    $screen = get_current_screen();
+    // The edited post: `post` query arg on the edit screen, global fallback otherwise.
+    $post_id = isset($_GET['post']) ? absint($_GET['post']) : 0;
+    $post    = $post_id ? get_post($post_id) : get_post();
 
-    if ($screen && in_array($screen->post_type, FIXSPARK_EDITOR_DEFAULT_POST_TYPES, true)) {
+    if (fixspark_is_editor_default_post($post)) {
         return;
     }
 
