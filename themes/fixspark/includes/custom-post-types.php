@@ -28,7 +28,9 @@ function register_services_post_type() {
 		'show_in_menu'       => true,
 		'show_in_nav_menus'  => true,
 		'show_in_rest'       => true,
-		'has_archive'        => true,
+		// No archive: the theme has no archive template, so /services/ would be
+		// an empty page. Services are listed and linked from the home page.
+		'has_archive'        => false,
 		'query_var'          => true,
 		'capability_type'    => 'post',
 		'hierarchical'       => true,
@@ -71,7 +73,9 @@ function register_brands_post_type() {
 		'show_in_menu'       => true,
 		'show_in_nav_menus'  => true,
 		'show_in_rest'       => true,
-		'has_archive'        => true,
+		// No archive for the same reason as services: there is no template that
+		// would print the list, and the brands block on the home page is the hub.
+		'has_archive'        => false,
 		'query_var'          => true,
 		'capability_type'    => 'post',
 		'hierarchical'       => false,
