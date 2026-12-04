@@ -32,7 +32,8 @@
  *  - `fixspark_schema_same_as`           — verified external profiles;
  *  - `fixspark_schema_price_range`       — priceRange string;
  *  - `fixspark_service_price_bounds`     — low/high repair prices;
- *  - `fixspark_service_schema`           — Service node of a service page.
+ *  - `fixspark_service_schema`           — Service node of a service page;
+ *  - `fixspark_schema_page_type`         — WebPage subtype per page template.
  *
  * @package FixSpark
  */
@@ -567,3 +568,124 @@ function fixspark_schema_webpage_about_service($data) {
 add_filter('wpseo_schema_webpage', 'fixspark_schema_webpage_about_service');
 
 // --- /SERVICE PAGES ---
+
+// --- PAGE TYPES ---
+
+/**
+ * ItemList of the guides listed on the guides page.
+ *
+ * Mirrors the guides block query (published posts with a featured image, the
+ * block per-page value), so the list describes the cards that actually render.
+ * A paginated view (`?guide_page=2`) canonicalises to the hub and gets no list.
+ *
+ * @param int $post_id Page ID.
+ * @return array ItemList piece, or an empty array when there is nothing to list.
+ */
+function fixspark_schema_guides_list($post_id) {
+	$data = fixspark_block_data($post_id, 'acf/guides');
+
+	if (null === $data) {
+		return [];
+	}
+
+	if (isset($_GET['guide_page']) && (int) $_GET['guide_page'] > 1) {
+		return [];
+	}
+
+	$per_page = isset($data['guides_per_page']) ? (int) $data['guides_per_page'] : 0;
+
+	if ($per_page < 1) {
+		$per_page = 6;
+	}
+
+	$ids = get_posts([
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'numberposts'         => $per_page,
+		'ignore_sticky_posts' => true,
+		'fields'              => 'ids',
+		'no_found_rows'       => true,
+		'meta_query'          => [
+			[
+				'key'     => '_thumbnail_id',
+				'compare' => 'EXISTS',
+			],
+		],
+	]);
+
+	$elements = [];
+
+	foreach ((array) $ids as $id) {
+		$url = get_permalink($id);
+
+		if (!$url) {
+			continue;
+		}
+
+		$elements[] = [
+			'@type'    => 'ListItem',
+			'position' => count($elements) + 1,
+			'url'      => $url,
+			'name'     => fixspark_plain_text(get_the_title($id)),
+		];
+	}
+
+	if (empty($elements)) {
+		return [];
+	}
+
+	return [
+		'@type'           => 'ItemList',
+		'numberOfItems'   => count($elements),
+		'itemListElement' => $elements,
+	];
+}
+
+/**
+ * More specific WebPage type for the company and the guides hub.
+ *
+ * `FAQPage` is not handled here: includes/faq-json-ld.php adds it together with
+ * the questions, so the type never appears without its `mainEntity`.
+ *
+ * @param array $data WebPage schema piece.
+ * @return array
+ */
+function fixspark_schema_webpage_type($data) {
+	if (!is_array($data) || is_admin() || is_feed() || is_embed() || is_preview()) {
+		return $data;
+	}
+
+	$type = '';
+	$list = [];
+
+	if (is_page('about')) {
+		$type = 'AboutPage';
+	} elseif (is_page('guides')) {
+		$type = 'CollectionPage';
+		$list = fixspark_schema_guides_list((int) get_queried_object_id());
+	}
+
+	$type = (string) apply_filters('fixspark_schema_page_type', $type, $data);
+
+	if ('' === $type) {
+		return $data;
+	}
+
+	$types = isset($data['@type']) ? (array) $data['@type'] : ['WebPage'];
+
+	if (!in_array($type, $types, true)) {
+		$types[] = $type;
+	}
+
+	$data['@type'] = array_values(array_unique($types));
+
+	if (!empty($list) && empty($data['mainEntity'])) {
+		$data['mainEntity'] = $list;
+	}
+
+	return $data;
+}
+
+add_filter('wpseo_schema_webpage', 'fixspark_schema_webpage_type', 5);
+
+// --- /PAGE TYPES ---

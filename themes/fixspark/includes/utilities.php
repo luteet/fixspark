@@ -265,3 +265,45 @@ function fixspark_plain_text($html, $charset = '') {
 
 	return trim($text);
 }
+
+/**
+	* Attributes data of the first block of a type inside a post.
+	*
+	* ACF stores block field values in the block attributes, which makes them
+	* readable before the block renders — that is how the schema is built for
+	* blocks whose templates run after wp_head(). Returns null when the post does
+	* not contain the block.
+	*
+	* @param int    $post_id    Post whose content is scanned.
+	* @param string $block_name Block name, e.g. "acf/guides".
+	* @return array|null Block attributes `data`, or null when the block is absent.
+	*/
+function fixspark_block_data($post_id, $block_name) {
+	$post = get_post($post_id);
+
+	if (!$post || '' === trim((string) $post->post_content) || !function_exists('parse_blocks')) {
+		return null;
+	}
+
+	$data = null;
+
+	$walk = static function ($blocks) use (&$walk, &$data, $block_name) {
+		foreach ($blocks as $block) {
+			if (!is_array($block)) {
+				continue;
+			}
+
+			if (null === $data && $block_name === ($block['blockName'] ?? '')) {
+				$data = isset($block['attrs']['data']) && is_array($block['attrs']['data']) ? $block['attrs']['data'] : [];
+			}
+
+			if (!empty($block['innerBlocks'])) {
+				$walk($block['innerBlocks']);
+			}
+		}
+	};
+
+	$walk(parse_blocks($post->post_content));
+
+	return $data;
+}
