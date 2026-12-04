@@ -283,6 +283,14 @@
 		> li:not(:nth-last-child(-n + 2)) { border-bottom: 0; }
 	}
 
+	&__dropdown--compact &__dropdown-list {
+		@media (min-width: 56.25rem) {
+			> li:nth-child(odd) {
+				border-right: 0;
+			}
+		}
+	}
+
 	@media (min-width: 56.25rem) {
 		&__dropdown-list--brands > li:nth-child(2) > &__dropdown-link {
 			border-top-right-radius: 0;
