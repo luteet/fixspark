@@ -1,3 +1,81 @@
+// Typography for legal prose. The same rules cover the legacy
+// .legal-content__section wrappers and the flat Gutenberg content inside
+// .legal-content__body, because markup pasted from the editor has no
+// component classes.
+
+@mixin legal-prose {
+	> h2 {
+		font-size: var(--text-xl);
+		font-weight: var(--weight-semibold);
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+
+		color: var(--fg);
+	}
+
+	> h3 {
+		margin-top: var(--space-5);
+
+		font-size: var(--text-md);
+		font-weight: var(--weight-semibold);
+		line-height: 1.35;
+		letter-spacing: 0;
+
+		color: var(--fg);
+	}
+
+	> p,
+	> ul,
+	> ol {
+		margin-top: var(--space-3);
+
+		font-size: var(--text-base);
+		line-height: 1.7;
+
+		color: var(--fg-2);
+	}
+
+	> ul,
+	> ol {
+		display: grid;
+		gap: var(--space-2);
+
+		padding-left: var(--space-6);
+
+		list-style: disc;
+	}
+
+	> ol {
+		list-style: decimal;
+	}
+
+	li {
+		padding-left: var(--space-1);
+	}
+
+	li::marker {
+		color: var(--icon);
+	}
+
+	ul, ul li {
+		list-style-type: disc;
+	}
+
+	a {
+		font-weight: var(--weight-medium);
+
+		color: var(--link);
+		text-decoration: underline;
+		text-underline-offset: 0.35ch;
+
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--link-hover);
+			}
+		}
+	}
+}
+
 .legal-content {
 	// .legal-content__inner
 
@@ -169,11 +247,30 @@
 		@media (max-width: 56.25rem) {
 			max-width: none;
 		}
+
+		// Flat content from Gutenberg: headings define the section rhythm
+		// and the anchor offset instead of wrapper divs.
+
+		> h2 {
+			padding-top: var(--space-8);
+			scroll-margin-top: calc(var(--header-h) + var(--page-gutter) + 16px);
+
+			// the first heading follows the intro without a rule
+
+			&:not(:first-of-type) {
+				margin-top: var(--space-4);
+				border-top: 1px solid var(--border-soft);
+			}
+		}
+
+		@include legal-prose;
 	}
 
 	// .legal-content__intro
 
-	&__intro {
+	&__body > &__intro {
+		margin-top: 0;
+
 		font-size: var(--text-md);
 		line-height: 1.7;
 
@@ -191,77 +288,6 @@
 			border-top: 1px solid var(--border-soft);
 		}
 
-		h2 {
-			font-size: var(--text-xl);
-			font-weight: var(--weight-semibold);
-			line-height: 1.25;
-			letter-spacing: -0.02em;
-
-			color: var(--fg);
-		}
-
-		h3 {
-			margin-top: var(--space-5);
-
-			font-size: var(--text-md);
-			font-weight: var(--weight-semibold);
-			line-height: 1.35;
-			letter-spacing: 0;
-
-			color: var(--fg);
-		}
-
-		p,
-		ul,
-		ol {
-			margin-top: var(--space-3);
-
-			font-size: var(--text-base);
-			line-height: 1.7;
-
-			color: var(--fg-2);
-		}
-
-		ul,
-		ol {
-			display: grid;
-			gap: var(--space-2);
-
-			padding-left: var(--space-6);
-
-			list-style: disc;
-		}
-
-		ol {
-			list-style: decimal;
-		}
-
-		li {
-			padding-left: var(--space-1);
-		}
-
-		li::marker {
-			color: var(--icon);
-		}
-
-		ul, ul li {
-			list-style-type: disc;
-		}
-
-		a {
-			font-weight: var(--weight-medium);
-
-			color: var(--link);
-			text-decoration: underline;
-			text-underline-offset: 0.35ch;
-
-			@media (hover: hover) and (pointer: fine) {
-				// .legal-content__section a:hover
-
-				&:hover {
-					color: var(--link-hover);
-				}
-			}
-		}
+		@include legal-prose;
 	}
 }
