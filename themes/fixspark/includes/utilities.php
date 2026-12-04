@@ -237,3 +237,31 @@ function fixspark_completion_label($days) {
 
 	return $days . ' ' . (1 === $days ? 'day' : 'days');
 }
+
+/**
+ * Strip stored HTML down to a single line of plain text.
+ *
+ * Block delimiters, comments and script/style bodies are removed first, then
+ * tags are stripped, entities are decoded and whitespace is collapsed. Used
+ * where stored content has to become a plain string: schema fields, meta
+ * descriptions and other machine-readable text.
+ *
+ * @param string $html    Stored content.
+ * @param string $charset Charset for entity decoding; site charset by default.
+ * @return string
+ */
+function fixspark_plain_text($html, $charset = '') {
+	$text = (string) $html;
+
+	if ('' === $charset) {
+		$charset = (string) get_bloginfo('charset');
+	}
+
+	$text = (string) preg_replace('/<!--.*?-->/s', ' ', $text);
+	$text = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', ' ', $text);
+	$text = wp_strip_all_tags($text, true);
+	$text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, $charset);
+	$text = (string) preg_replace('/\s+/u', ' ', $text);
+
+	return trim($text);
+}

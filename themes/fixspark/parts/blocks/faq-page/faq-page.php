@@ -5,8 +5,11 @@
  * Markup is copied from layout/app/faq.html (the full question directory).
  *
  * The directory is built from published `faq` posts and their `faq-category`
- * terms. The three states of the static page are real URLs here, so the block
- * works without JavaScript:
+ * terms. The request state and the query come from includes/faq-json-ld.php
+ * (fixspark_faq_page_query()), because the FAQPage schema is built before this
+ * template runs and has to list exactly the questions rendered here. The three
+ * states of the static page are real URLs, so the block works without
+ * JavaScript:
  *
  *  - `faq_topic`  — term slug, printed as the topic tabs;
  *  - `faq_search` — free text, searched across question titles and answers;
@@ -38,10 +41,6 @@ if ($per_page < 1) {
 	$per_page = 8;
 }
 
-$search = isset($_GET['faq_search']) ? trim(sanitize_text_field(wp_unslash($_GET['faq_search']))) : '';
-$topic  = isset($_GET['faq_topic']) ? sanitize_title(wp_unslash($_GET['faq_topic'])) : '';
-$paged  = isset($_GET['faq_page']) ? max(1, (int) $_GET['faq_page']) : 1;
-
 $terms = get_terms([
 	'taxonomy'   => 'faq-category',
 	'hide_empty' => true,
@@ -51,54 +50,15 @@ $terms = get_terms([
 
 $terms = is_wp_error($terms) ? [] : $terms;
 
-// An unknown topic slug falls back to "All" instead of an empty directory.
-if ('' !== $topic) {
-	$topic_found = false;
+// The request state and the directory query live in includes/faq-json-ld.php:
+// the FAQPage schema is built before this template runs and has to describe the
+// same questions, so both sides read one query instead of duplicating the logic.
+$faq_directory = fixspark_faq_page_query($per_page);
 
-	foreach ($terms as $term) {
-		if ($term->slug === $topic) {
-			$topic_found = true;
-			break;
-		}
-	}
-
-	if (!$topic_found) {
-		$topic = '';
-	}
-}
-
-$args = [
-	'post_type'           => 'faq',
-	'post_status'         => 'publish',
-	'posts_per_page'      => $per_page,
-	'paged'               => $paged,
-	'ignore_sticky_posts' => true,
-	'orderby'             => ['menu_order' => 'ASC', 'date' => 'ASC', 'ID' => 'ASC'],
-];
-
-if ('' !== $search) {
-	$args['s'] = $search;
-}
-
-if ('' !== $topic) {
-	$args['tax_query'] = [
-		[
-			'taxonomy' => 'faq-category',
-			'field'    => 'slug',
-			'terms'    => $topic,
-		],
-	];
-}
-
-$faq_query = new WP_Query($args);
-
-// A stale page number falls back to the first page instead of printing an
-// empty list while results exist.
-if (!$faq_query->have_posts() && $paged > 1) {
-	$paged         = 1;
-	$args['paged'] = 1;
-	$faq_query     = new WP_Query($args);
-}
+$search    = $faq_directory['state']['search'];
+$topic     = $faq_directory['state']['topic'];
+$paged     = $faq_directory['state']['paged'];
+$faq_query = $faq_directory['query'];
 
 $published_total = (int) wp_count_posts('faq')->publish;
 

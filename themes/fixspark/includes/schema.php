@@ -1,19 +1,23 @@
 <?php
 
 /**
- * Structured data: LocalBusiness details inside the Yoast schema graph.
+ * Structured data added to the Yoast schema graph.
  *
  * Yoast (free) prints one JSON-LD graph with the WebSite, WebPage, Organization
  * and Article pieces. This file does not print a second JSON-LD block: it
- * enriches the Organization piece of that same graph, so every node keeps a
- * single @id and can be referenced from the other nodes (Service, Article,
- * WebPage).
+ * enriches that same graph, so every node keeps a single @id and can be
+ * referenced from the other nodes (WebPage → Service → Organization).
  *
- * The Organization node is turned into Organization + LocalBusiness, because
- * LocalBusiness is the subtype Google uses for the local pack. Contact details
- * are read from the Theme options the site already publishes in the footer
- * (`contacts_phone`, `contacts_address`, the service area pages), so there is
- * one source of truth for the visible content and the markup.
+ * What is added:
+ *
+ *  - the Organization node becomes Organization + LocalBusiness, because
+ *    LocalBusiness is the subtype Google uses for the local pack. Contact
+ *    details are read from the Theme options the site already publishes in the
+ *    footer (`contacts_phone`, `contacts_address`, the service area pages), so
+ *    the markup and the visible content share one source of truth;
+ *  - every single service page gets a Service node with the published price
+ *    range as an AggregateOffer, linked back to the Organization by `provider`
+ *    and forward from the WebPage by `about`.
  *
  * Fields are only added when Yoast has not set them, so the Yoast Local SEO
  * add-on (or a manual override) keeps precedence.
@@ -23,8 +27,12 @@
  *  - `fixspark_schema_address`           — PostalAddress node;
  *  - `fixspark_schema_area_served`       — areaServed list;
  *  - `fixspark_schema_opening_hours`     — opening hours specification;
+ *  - `fixspark_schema_opening_hours_text` — opening hours text form;
+ *  - `fixspark_schema_contact_point`     — ContactPoint node;
+ *  - `fixspark_schema_same_as`           — verified external profiles;
  *  - `fixspark_schema_price_range`       — priceRange string;
- *  - `fixspark_service_price_bounds`     — low/high repair prices.
+ *  - `fixspark_service_price_bounds`     — low/high repair prices;
+ *  - `fixspark_service_schema`           — Service node of a service page.
  *
  * @package FixSpark
  */
@@ -255,6 +263,69 @@ function fixspark_schema_price_range() {
 }
 
 /**
+ * Opening hours in the compact text form validators expect.
+ *
+ * `openingHours` (text) and `openingHoursSpecification` (structured) describe
+ * the same schedule; schema.org recommends the text form and some crawlers
+ * only read that one. Keep both values in sync through the filters.
+ *
+ * @return string
+ */
+function fixspark_schema_opening_hours_text() {
+	return (string) apply_filters('fixspark_schema_opening_hours_text', 'Mo-Sa 07:00-19:00');
+}
+
+/**
+ * Verified external profiles of the business (`sameAs`).
+ *
+ * Only real, live profiles belong here, so the list stays empty until the links
+ * are known. Fill it through the `fixspark_schema_same_as` filter.
+ *
+ * @return string[]
+ */
+function fixspark_schema_same_as() {
+	return (array) apply_filters('fixspark_schema_same_as', []);
+}
+
+/**
+ * ContactPoint built from the published phone and email.
+ *
+ * The email is the one the site already prints in the footer, so the markup
+ * never exposes an address that is not visible on the page.
+ *
+ * @return array
+ */
+function fixspark_schema_contact_point() {
+	$phone   = fixspark_schema_phone();
+	$email   = sanitize_email((string) get_option('admin_email'));
+	$areas   = fixspark_schema_area_served();
+	$hours   = fixspark_schema_opening_hours();
+	$contact = [
+		'@type'             => 'ContactPoint',
+		'contactType'       => 'customer service',
+		'availableLanguage' => ['English'],
+	];
+
+	if ('' !== $phone) {
+		$contact['telephone'] = $phone;
+	}
+
+	if ('' !== $email) {
+		$contact['email'] = $email;
+	}
+
+	if (!empty($hours)) {
+		$contact['hoursAvailable'] = $hours;
+	}
+
+	if (!empty($areas)) {
+		$contact['areaServed'] = $areas[0];
+	}
+
+	return apply_filters('fixspark_schema_contact_point', $contact);
+}
+
+/**
  * Business details added to the Organization node.
  *
  * Empty values are dropped, so a missing option never prints an empty string
@@ -267,7 +338,10 @@ function fixspark_business_schema() {
 		'telephone'                 => fixspark_schema_phone(),
 		'address'                   => fixspark_schema_address(),
 		'areaServed'                => fixspark_schema_area_served(),
+		'openingHours'              => fixspark_schema_opening_hours_text(),
 		'openingHoursSpecification' => fixspark_schema_opening_hours(),
+		'contactPoint'              => fixspark_schema_contact_point(),
+		'sameAs'                    => fixspark_schema_same_as(),
 		'priceRange'                => fixspark_schema_price_range(),
 		'currenciesAccepted'        => 'USD',
 	];
@@ -305,3 +379,191 @@ function fixspark_schema_organization($data) {
 }
 
 add_filter('wpseo_schema_organization', 'fixspark_schema_organization');
+
+// --- SERVICE PAGES ---
+
+/**
+ * Image URL for an ACF image value stored as an ID, an array or a URL.
+ *
+ * @param mixed  $value    ACF image value.
+ * @param string $size     Image size name.
+ * @return string
+ */
+function fixspark_schema_image_url($value, $size = 'full') {
+	if (is_array($value)) {
+		$value = $value['url'] ?? ($value['ID'] ?? 0);
+	}
+
+	if (is_numeric($value)) {
+		return (string) wp_get_attachment_image_url((int) $value, $size);
+	}
+
+	return is_string($value) ? $value : '';
+}
+
+/**
+ * @id of the Organization node in the current graph.
+ *
+ * The Service node points at the site representation by reference. Reading the
+ * id from the graph keeps the link intact when Yoast or the Local SEO add-on
+ * changes it. Falls back to the default `#organization` fragment.
+ *
+ * @param array $graph Current schema graph.
+ * @return string
+ */
+function fixspark_schema_organization_id($graph) {
+	foreach ((array) $graph as $piece) {
+		if (!is_array($piece) || empty($piece['@id']) || empty($piece['@type'])) {
+			continue;
+		}
+
+		$types = (array) $piece['@type'];
+
+		if (in_array('Organization', $types, true) || in_array('LocalBusiness', $types, true)) {
+			return (string) $piece['@id'];
+		}
+	}
+
+	return home_url('/') . '#organization';
+}
+
+/**
+ * Service node for a single service page.
+ *
+ * The prices come from the same `price_from` / `price_to` fields the price board
+ * renders, so the markup never advertises a range the page does not show. A
+ * range is published as an AggregateOffer (lowPrice/highPrice), a single
+ * starting price as a plain Offer.
+ *
+ * @param int $post_id Service post ID.
+ * @return array Service piece, or an empty array when there is nothing to print.
+ */
+function fixspark_service_schema($post_id) {
+	$post = get_post($post_id);
+
+	if (!$post || 'publish' !== $post->post_status) {
+		return [];
+	}
+
+	$url   = get_permalink($post_id);
+	$title = fixspark_plain_text(get_the_title($post));
+
+	if (!$url || '' === $title) {
+		return [];
+	}
+
+	$description = fixspark_plain_text(get_field('short_description', $post_id));
+
+	if ('' === $description) {
+		$description = fixspark_plain_text(get_field('hero_lead', $post_id));
+	}
+
+	$low  = (float) get_field('price_from', $post_id);
+	$high = (float) get_field('price_to', $post_id);
+
+	$offers = [];
+
+	if ($low > 0 && $high > $low) {
+		$offers = [
+			'@type'         => 'AggregateOffer',
+			'priceCurrency' => 'USD',
+			'lowPrice'      => (string) (int) $low,
+			'highPrice'     => (string) (int) $high,
+			'offerCount'    => 2,
+			'availability'  => 'https://schema.org/InStock',
+			'url'           => $url,
+		];
+	} elseif ($low > 0) {
+		$offers = [
+			'@type'         => 'Offer',
+			'priceCurrency' => 'USD',
+			'price'         => (string) (int) $low,
+			'availability'  => 'https://schema.org/InStock',
+			'url'           => $url,
+		];
+	}
+
+	$schema = [
+		'@type'       => 'Service',
+		'@id'         => $url . '#service',
+		'name'        => $title,
+		'serviceType' => $title,
+		'category'    => 'Appliance repair',
+		'url'         => $url,
+		'areaServed'  => fixspark_schema_area_served(),
+	];
+
+	if ('' !== $description) {
+		$schema['description'] = $description;
+	}
+
+	$image = fixspark_schema_image_url(get_field('image', $post_id));
+
+	if ('' !== $image) {
+		$schema['image'] = $image;
+	}
+
+	if (!empty($offers)) {
+		$schema['offers'] = $offers;
+	}
+
+	return apply_filters('fixspark_service_schema', $schema, $post_id);
+}
+
+/**
+ * Attach the Service node to the graph on a single service page.
+ *
+ * @param array $graph Current schema graph.
+ * @return array
+ */
+function fixspark_schema_add_service_node($graph) {
+	if (!is_array($graph) || !is_singular('services')) {
+		return $graph;
+	}
+
+	$post_id = (int) get_queried_object_id();
+	$service = fixspark_service_schema($post_id);
+
+	if (empty($service['@id'])) {
+		return $graph;
+	}
+
+	// The provider is resolved against the graph, so it survives a changed
+	// Organization @id. A provider set by the filter above is left alone.
+	if (empty($service['provider'])) {
+		$service['provider'] = ['@id' => fixspark_schema_organization_id($graph)];
+	}
+
+	$graph[] = $service;
+
+	return $graph;
+}
+
+add_filter('wpseo_schema_graph', 'fixspark_schema_add_service_node');
+
+/**
+ * Point the WebPage of a service page at its Service node.
+ *
+ * `about` is used instead of `mainEntity`, because the FAQ markup (see
+ * includes/faq-json-ld.php) owns `mainEntity` on those pages.
+ *
+ * @param array $data WebPage schema piece.
+ * @return array
+ */
+function fixspark_schema_webpage_about_service($data) {
+	if (!is_array($data) || !is_singular('services')) {
+		return $data;
+	}
+
+	$url = get_permalink((int) get_queried_object_id());
+
+	if ($url && empty($data['about'])) {
+		$data['about'] = ['@id' => $url . '#service'];
+	}
+
+	return $data;
+}
+
+add_filter('wpseo_schema_webpage', 'fixspark_schema_webpage_about_service');
+
+// --- /SERVICE PAGES ---
