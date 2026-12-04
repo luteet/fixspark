@@ -37,7 +37,7 @@ $reading_label = fixspark_reading_time_label($guide->ID);
 <li class="guide-card">
 	<a class="guide-card__link" href="<?= esc_url(get_permalink($guide)) ?>">
 		<span class="guide-card__media">
-			<?= get_image((int) get_post_thumbnail_id($guide), '1536x1536') ?>
+			<?= get_image((int) get_post_thumbnail_id($guide), '1536x1536', ['alt' => get_the_title($guide)]) ?>
 		</span>
 		<span class="guide-card__body">
 			<?php if ($topic) : ?>

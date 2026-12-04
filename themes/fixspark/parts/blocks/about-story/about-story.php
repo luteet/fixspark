@@ -63,7 +63,9 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 
 		<div class="about-story__layout"<?= $cue_attr ?>>
 			<figure class="about-story__media">
-				<?= get_image($image_id, 'large') ?>
+				<?= get_image($image_id, 'large', [
+					'alt' => $caption ? $caption : wp_strip_all_tags((string) $title),
+				]) ?>
 				<?php if ($caption) : ?>
 					<figcaption class="about-story__caption"><?= esc_html($caption) ?></figcaption>
 				<?php endif; ?>

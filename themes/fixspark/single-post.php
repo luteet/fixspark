@@ -81,7 +81,7 @@ if(empty($case)) {
 				$caption = join(" · ", [get_the_title($location), get_the_title($brand), $repair_price]);
 			?>
 				<figure class="page-hero__media">
-					<?= get_image(get_post_thumbnail_id( $case )) ?>
+					<?= get_image(get_post_thumbnail_id($case), 'full', ['alt' => $caption]) ?>
 					<figcaption class="page-hero__caption">
 						<?= $caption ?>
 					</figcaption>
@@ -211,7 +211,7 @@ if(empty($case)) {
 						<li class="guide-card">
 							<a class="guide-card__link" href="<?= get_permalink($guide_id) ?>">
 								<span class="guide-card__media">
-									<?= get_image($image, "1536x1536") ?>
+									<?= get_image($image, '1536x1536', ['alt' => get_the_title($guide_id)]) ?>
 								</span>
 								<span class="guide-card__body">
 									<?php if($categories) { ?>

@@ -5,6 +5,42 @@ function get_image_aspect_ratio($image) {
 	return "--aspect-ratio: " . $image_data[1] . "/" . $image_data[2];
 }
 
+/**
+ * Alt text for an image, derived from its context instead of its pixels.
+ *
+ * The media library here is filled with generated file names and no alt values,
+ * so the stored alt is normally empty. The rule is: the alt names the object the
+ * photo illustrates (a service, a case, a brand, a guide), passed by the block
+ * that prints it. A context the caller deliberately sets to an empty string marks
+ * a decorative image, and that value is kept.
+ *
+ * A filled-in alt in the media library always wins, so editors can override any
+ * image by hand without touching the templates.
+ *
+ * @param int    $attachment_id Attachment ID.
+ * @param string $context       Object label, e.g. the service title.
+ * @return string
+ */
+function fixspark_image_alt($attachment_id, $context = '') {
+	$stored = get_post_meta((int) $attachment_id, '_wp_attachment_image_alt', true);
+
+	if (is_string($stored) && '' !== trim($stored)) {
+		return trim($stored);
+	}
+
+	$context = trim((string) $context);
+
+	if ('' !== $context) {
+		return $context;
+	}
+
+	$title = function_exists('fixspark_plain_text')
+		? fixspark_plain_text(get_the_title())
+		: trim(wp_strip_all_tags((string) get_the_title()));
+
+	return '' !== $title ? $title : (string) get_bloginfo('name');
+}
+
 function get_image( $attachment_id, $size = "full", $attr = [], $aspect_ratio_mode = true ) {
 
 	if(empty($attachment_id) || !is_numeric($attachment_id)) {
@@ -12,6 +48,12 @@ function get_image( $attachment_id, $size = "full", $attr = [], $aspect_ratio_mo
 	}
 
 	$attributes = $attr;
+
+	// A block may pass its own alt (or alt="" for a decorative image); when it
+	// does not, the attachment context fills the gap.
+	if (!isset($attributes['alt'])) {
+		$attributes['alt'] = fixspark_image_alt($attachment_id);
+	}
 	if($aspect_ratio_mode) {
 		$attributes["class"] = trim(($attributes["class"] ?? "") . " image-aspect-ratio");
 	}

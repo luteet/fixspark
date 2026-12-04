@@ -12,10 +12,14 @@
 	$caption_array[] = $repair_price;
 
 	$caption = join(" · ", $caption_array);
+
+	// The photo belongs to the case, so the alt repeats what the caption and the
+	// visible case data already state.
+	$alt = implode(' · ', array_filter($caption_array));
 ?>
 
 <figure class="page-hero__media">
-	<?= get_image(get_post_thumbnail_id( $case )) ?>
+	<?= get_image(get_post_thumbnail_id($case), 'full', ['alt' => $alt]) ?>
 	<figcaption class="page-hero__caption">
 		<?= $caption ?>
 	</figcaption>

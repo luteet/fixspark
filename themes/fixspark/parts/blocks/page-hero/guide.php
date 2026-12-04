@@ -14,7 +14,7 @@
 ?>
 <a class="page-hero__feature" href="<?= get_permalink($guide) ?>">
 	<span class="page-hero__feature-media">
-		<?= get_image(get_post_thumbnail_id($guide), "1536x1536") ?>
+		<?= get_image(get_post_thumbnail_id($guide), '1536x1536', ['alt' => get_the_title($guide)]) ?>
 	</span>
 	<span class="page-hero__feature-body">
 		<span class="page-hero__feature-label">Featured guide</span>
