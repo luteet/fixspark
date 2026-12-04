@@ -23,7 +23,7 @@
 	<div class="container footer__inner">
 		<div class="footer__grid">
 			<div class="footer__col footer__col--brand">
-				<a class="brand footer__logo" href="#top" aria-label="Fix Spark home">
+				<a class="brand footer__logo" href="<?= home_url() ?>" aria-label="<?php bloginfo("name") ?> home">
 					<span class="brand__mark" aria-hidden="true"></span>
 					<span class="brand__text">
 						<span class="brand__name">

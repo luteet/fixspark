@@ -26,7 +26,7 @@
 
 		<header class="header" id="site-header">
 			<div class="container header__inner">
-				<a class="brand header__logo" href="./" aria-label="<?php bloginfo("name") ?>">
+				<a class="brand header__logo" href="<?= home_url() ?>" aria-label="<?php bloginfo("name") ?> home">
 					<?php if($custom_logo_url) { ?>
 						<span class="brand__mark" style="mask-image: url(<?= $custom_logo_url[0] ?>);" aria-hidden="true"></span>
 					<?php } ?>
