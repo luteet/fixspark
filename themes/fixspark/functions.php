@@ -82,6 +82,15 @@ require_once ("includes/custom-post-types.php");
 
 
 
+// --- ARCHIVES ---
+
+// Empty archive views are redirected to the Guides hub; rewrite cache is flushed once.
+require_once ("includes/archives.php");
+
+// --- /ARCHIVES ---
+
+
+
 // --- ACF BLOCKS ---
 
 require_once ("includes/blocks.php");
