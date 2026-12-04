@@ -116,36 +116,12 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 					<?php endif; ?>
 				</div>
 			<?php } else { ?>
-				<form class="form-card booking__form"<?= $cue_attr ?> id="booking-form">
-					<div class="form-card__field">
-						<label class="form-card__label" for="name">Name</label>
-						<input class="form-card__input" id="name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
-					</div>
-					<div class="form-card__field">
-						<label class="form-card__label" for="phone">Phone</label>
-						<input class="form-card__input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(619) 555-0142" required>
-					</div>
-					<div class="form-card__field">
-						<label class="form-card__label" for="zip">ZIP code</label>
-						<input class="form-card__input" id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" placeholder="92104" required>
-					</div>
-					<div class="form-card__field">
-						<label class="form-card__label" for="service">Service</label>
-						<select class="form-card__select" id="service" name="service" required>
-							<option value="" selected disabled data-placeholder="true">Choose an appliance</option>
-							<?php foreach ($services as $index => $service) { ?>
-								<option>
-									<?= esc_html(get_the_title($service)) ?>
-								</option>
-							<?php } ?>
-						</select>
-					</div>
-					<button class="button button--book form-card__button" type="submit">Book service</button>
+				<div class="form-card booking__form" id="booking-form"<?= $cue_attr ?>>
+					<?= do_shortcode('[contact-form-7 id="df33a54" title="Book Service"]') ?>
 					<?php if ($note) : ?>
 						<p class="form-card__note"><?= wp_kses_post($note) ?></p>
 					<?php endif; ?>
-					<p class="form-card__status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-				</form>
+				</div>
 			<?php } ?>
 		</div>
 	</div>
