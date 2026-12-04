@@ -91,6 +91,15 @@ require_once ("includes/archives.php");
 
 
 
+// --- LLMS.TXT ---
+
+// /llms.txt generated from the published content (the Yoast option must be off).
+require_once ("includes/llms-txt.php");
+
+// --- /LLMS.TXT ---
+
+
+
 // --- ACF BLOCKS ---
 
 require_once ("includes/blocks.php");
