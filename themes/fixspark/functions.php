@@ -183,4 +183,7 @@ require_once ("includes/cf7.php");
 // Remove the author sitemap from the Yoast sitemap index.
 require_once ("includes/yoast.php");
 
+// Structured data: LocalBusiness details added to the Yoast schema graph.
+require_once ("includes/schema.php");
+
 // --- /YOAST SEO ---
