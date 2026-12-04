@@ -3,9 +3,15 @@
  * Repairs block — render template.
  *
  * Markup is copied from layout/app/html/repairs.html. Cards are built from the
- * three latest `cases` posts: title, quote, invoice price, location page,
- * brand, completion date and the featured image. The read-more link points to
- * the URL set in the block, because cases themselves have no public URLs.
+ * `cases` posts: title, quote, invoice price, location page, brand, completion
+ * date and the featured image. The read-more link points to the URL set in the
+ * block, because cases themselves have no public URLs.
+ *
+ * On a single brand page the cards start with the cases repaired for that brand
+ * (`brand` meta matches the current post). When a brand has fewer than three
+ * cases, the grid is filled up with the latest other cases, so the row is never
+ * half empty. A brand with no cases of its own simply shows the three latest
+ * cases.
  *
  * In the editor the block renders in preview mode ($is_preview): scroll-cue
  * attributes are left out and the section is zoomed out slightly so the
@@ -21,13 +27,50 @@ $lead       = get_block_field('repairs_lead');
 $read_label = get_block_field('repairs_read_label');
 $read_url   = get_permalink(284);
 
-$cases = get_posts([
+$brand_id = 0;
+
+if (is_singular('brands')) {
+	$brand_id = (int) get_queried_object_id();
+} elseif ('brands' === get_post_type(get_the_ID())) {
+	// Block editor preview: the main query is not the brand page, but the block
+	// still renders inside the brand post being edited.
+	$brand_id = (int) get_the_ID();
+}
+
+$limit = 3;
+
+// The brand's own repairs come first, newest first.
+$brand_cases = $brand_id ? get_posts([
 	'post_type'   => 'cases',
-	'numberposts' => 3,
+	'numberposts' => $limit,
 	'post_status' => 'publish',
 	'orderby'     => 'date',
 	'order'       => 'DESC',
-]);
+	'meta_query'  => [
+		[
+			'key'     => 'brand',
+			'value'   => $brand_id,
+			'compare' => '=',
+			'type'    => 'NUMERIC',
+		],
+	],
+]) : [];
+
+// The grid is filled up with the latest other cases, so a brand with one or two
+// repairs still shows three cards. With no brand cases this is just the latest
+// three cases.
+$fill_count = $limit - count($brand_cases);
+
+$filler_cases = $fill_count > 0 ? get_posts([
+	'post_type'    => 'cases',
+	'numberposts'  => $fill_count,
+	'post_status'  => 'publish',
+	'orderby'      => 'date',
+	'order'        => 'DESC',
+	'post__not_in' => $brand_cases ? wp_list_pluck($brand_cases, 'ID') : [],
+]) : [];
+
+$cases = array_merge($brand_cases, $filler_cases);
 
 // The cards are the main content of the section: without cases it stays empty.
 if (empty($title) || empty($cases)) {
