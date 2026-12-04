@@ -197,7 +197,9 @@ function fixspark_get_more_guides($post_id = 0) {
 	foreach ((array) get_field('more_guides', $post_id) as $guide) {
 		$guide_id = $guide instanceof WP_Post ? (int) $guide->ID : (int) $guide;
 
-		if ($guide_id > 0 && $guide_id !== $post_id) {
+		// A picked post can be trashed or unpublished later; a draft link in
+		// "Keep reading" would lead to a 404, so only published posts are kept.
+		if ($guide_id > 0 && $guide_id !== $post_id && 'publish' === get_post_status($guide_id)) {
 			$guides[] = $guide_id;
 		}
 	}
@@ -306,4 +308,28 @@ function fixspark_block_data($post_id, $block_name) {
 	$walk(parse_blocks($post->post_content));
 
 	return $data;
+}
+
+/**
+	* IDs of the service area pages picked in the Theme options.
+	*
+	* The same list feeds the "Service area" section, the LocalBusiness
+	* `areaServed` and the city titles, so an added area page is picked up
+	* everywhere at once.
+	*
+	* @return int[]
+	*/
+function fixspark_area_page_ids() {
+	$ids = [];
+
+	foreach ((array) get_field('areas_zones', 'option') as $zone) {
+		$page    = is_array($zone) && isset($zone['page']) ? $zone['page'] : $zone;
+		$page_id = $page instanceof WP_Post ? (int) $page->ID : (int) $page;
+
+		if ($page_id > 0) {
+			$ids[] = $page_id;
+		}
+	}
+
+	return array_values(array_unique($ids));
 }

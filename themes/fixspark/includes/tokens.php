@@ -289,6 +289,58 @@ function fixspark_is_token_form_load()
     return is_admin() && !wp_doing_ajax();
 }
 
+/**
+ * Resolve tokens for SEO output.
+ *
+ * Same as fixspark_tokens(), but a token that can not be resolved (an empty
+ * option, a renamed field) is dropped instead of printed: a search result must
+ * never show `[[diagnostic]]`. The surrounding whitespace is collapsed so the
+ * sentence stays readable.
+ *
+ * @param string $text Stored title or description.
+ * @return string
+ */
+function fixspark_tokens_seo($text)
+{
+    $text = fixspark_tokens($text);
+
+    if (!is_string($text) || false === strpos($text, '[[')) {
+        return $text;
+    }
+
+    $text = (string) preg_replace(FS_TOKEN_PATTERN, '', $text);
+    $text = (string) preg_replace('/\s{2,}/u', ' ', $text);
+    $text = (string) preg_replace('/\s+([,.;:])/u', '$1', $text);
+
+    return trim($text);
+}
+
+/**
+ * Resolve tokens in every string of a nested structure.
+ *
+ * Used on the whole Yoast schema graph: Yoast copies the stored meta
+ * description into the WebPage node, so a token has to be resolved there too.
+ *
+ * @param mixed $value Graph or any nested value.
+ * @return mixed
+ */
+function fixspark_tokens_deep($value)
+{
+    if (is_array($value)) {
+        foreach ($value as $key => $item) {
+            $value[$key] = fixspark_tokens_deep($item);
+        }
+
+        return $value;
+    }
+
+    if (is_string($value) && false !== strpos($value, '[[')) {
+        return fixspark_tokens_seo($value);
+    }
+
+    return $value;
+}
+
 // --- TOKEN HOOKS ---
 
 // Classic editor and ACF values outside the admin form.
@@ -307,5 +359,19 @@ add_filter('acf/format_value', static function ($value) {
 // block template are read through get_field(), so this is a second safety net
 // for previews rendered outside the acf/format_value path.
 add_filter('render_block', 'fixspark_tokens', 20);
+
+// Yoast SEO fields. The title and description are stored values, not content,
+// so a price written as `[[diagnostic]]` is resolved on output and the number
+// keeps living in the Theme options only.
+add_filter('wpseo_title', 'fixspark_tokens_seo', 20);
+add_filter('wpseo_metadesc', 'fixspark_tokens_seo', 20);
+add_filter('wpseo_opengraph_title', 'fixspark_tokens_seo', 20);
+add_filter('wpseo_opengraph_desc', 'fixspark_tokens_seo', 20);
+add_filter('wpseo_twitter_title', 'fixspark_tokens_seo', 20);
+add_filter('wpseo_twitter_description', 'fixspark_tokens_seo', 20);
+
+// Yoast copies the stored description into the schema graph, so the whole graph
+// is resolved as well. Runs after the nodes this theme adds (priority 20).
+add_filter('wpseo_schema_graph', 'fixspark_tokens_deep', 30);
 
 // --- /TOKEN HOOKS ---
