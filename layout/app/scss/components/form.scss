@@ -25,6 +25,16 @@ input, textarea {
 	border: 1px solid var(--border);
 	border-radius: var(--radius-xl);
 
+	&:has(form) {
+		display: block;
+
+		form {
+			display: grid;
+			gap: var(--space-4);
+			align-content: start;
+		}
+	}
+
 	// .form-card__field
 
 	&__field {
@@ -117,6 +127,8 @@ input, textarea {
 	// .form-card__note
 
 	&__note {
+		padding-top: var(--space-6);
+
 		font-size: var(--text-xs);
 		line-height: 1.6;
 		text-align: center;
@@ -135,4 +147,21 @@ input, textarea {
 		font-size: var(--text-sm);
 		color: var(--fg-2);
 	}
+}
+
+.wpcf7-spinner {
+	position: absolute;
+	margin: 0 auto;
+}
+
+form.submitting .wpcf7-spinner {
+	position: relative;
+}
+
+.wpcf7 form .wpcf7-response-output {
+	margin: 0;
+
+	border: 0;
+
+	text-align: center;
 }
