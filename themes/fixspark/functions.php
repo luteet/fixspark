@@ -161,3 +161,10 @@ require_once ("includes/404-logger.php");
 require_once ("includes/update-emails.php");
 
 // --- /UPDATE EMAILS ---
+
+
+// --- CF7 ---
+
+require_once ("includes/cf7.php");
+
+// --- /CF7 ---
