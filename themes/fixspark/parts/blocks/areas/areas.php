@@ -9,8 +9,9 @@
  *
  * Zones are a Theme repeater: each row picks a page (the card title and URL come
  * from it) and carries its own list of covered spots, which is not tied to that
- * page. The picked page slug becomes data-area, so initAreas() can mark the card
- * of the current local page and replace the "View" label with "Current area".
+ * page. A card that points at the page currently being rendered is marked
+ * .is-current and aria-current="page", and gets the pin badge in its corner; CSS
+ * replaces the "View" label with "Current area" for that card.
  *
  * In the editor the block renders in preview mode ($is_preview): scroll-cue
  * attributes are left out and the section is zoomed out slightly so the layout
@@ -33,6 +34,14 @@ $zones         = get_field('areas_zones', 'option');
 $zone_note     = get_field('areas_zone_note', 'option');
 $current_label = get_field('areas_current_label', 'option');
 $view_label    = get_field('areas_view_label', 'option');
+
+// Page the block is rendered on. In the editor preview the main query may not be
+// the edited post, so fall back to the post the block belongs to.
+$current_id = (int) get_queried_object_id();
+
+if (!$current_id) {
+	$current_id = (int) get_the_ID();
+}
 
 $nearby_label = get_field('areas_nearby_label', 'option');
 $nearby_list  = get_field('areas_nearby_list', 'option');
@@ -122,8 +131,16 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 							$zone_url   = get_permalink($zone_page_id);
 							$zone_slug  = get_post_field('post_name', $zone_page_id);
 							$zone_items = isset($zone['items']) && is_array($zone['items']) ? $zone['items'] : [];
+
+							// The card of the page being rendered is the current area.
+							$is_current = $current_id && $current_id === $zone_page_id;
 						?>
-						<a href="<?= esc_url($zone_url) ?>" class="area-card area-card--quiet" data-area="<?= esc_attr($zone_slug) ?>">
+						<a href="<?= esc_url($zone_url) ?>" class="area-card area-card--quiet<?= $is_current ? ' is-current' : '' ?>" data-area="<?= esc_attr($zone_slug) ?>"<?= $is_current ? ' aria-current="page"' : '' ?>>
+							<?php if ($is_current) : ?>
+								<svg width="24" height="24" class="area-card__current-base" aria-hidden="true" focusable="false">
+									<use href="<?= ASSETS_URI ?>img/sprites.svg#pin" />
+								</svg>
+							<?php endif; ?>
 							<h3 class="area-card__title"><?= esc_html($zone_title) ?></h3>
 							<?php if (!empty($zone_items)) : ?>
 								<ul class="area-card__list">
