@@ -107,5 +107,5 @@
 
 <div class="sticky-bar">
 	<a class="button button--call" href="tel:<?= $phone_href ?>">Call now</a>
-	<a class="button button--book" href="<?= home_url() ?>#book">Book service</a>
+	<a class="button button--book" href="#book">Book service</a>
 </div>
