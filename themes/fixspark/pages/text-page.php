@@ -79,7 +79,7 @@ $phone_href = preg_replace('/[^0-9+]/', '', $phone);
 
 				<div class="legal-content__help">
 					<p class="legal-content__help-title">Questions before you book?</p>
-					<p class="legal-content__help-text">Call <a href="tel:<?= $phone_href ?>"><?= $phone ?></a> or email <a href="mailto:<?php bloginfo("admin_email") ?>"><?php bloginfo("admin_email") ?></a>. We answer <?= get_field("contacts_hours") ?>.</p>
+					<p class="legal-content__help-text">Call <a href="tel:<?= $phone_href ?>"><?= $phone ?></a> or email <a href="mailto:<?php bloginfo("admin_email") ?>"><?php bloginfo("admin_email") ?></a>. We answer <?= fixspark_token_value("contacts_hours") ?>.</p>
 				</div>
 			</aside>
 

@@ -29,11 +29,11 @@ function fixspark_contact_shortcode($atts = [], $content = null)
     $atts = shortcode_atts(
         [
             // The site name is "Fixspark", the legal line is the full company name.
-            'name'    => 'Fix Spark Appliance Repair',
+            'name'    => get_bloginfo("name") . ' ' . get_bloginfo("description"),
             'address' => fixspark_option('contacts_address'),
             'phone'   => fixspark_option('contacts_phone'),
-            'email'   => 'service@fixspark.com',
-            'hours'   => fixspark_option('contacts_hours'),
+            'email'   => get_bloginfo("admin_email"),
+            'hours'   => fixspark_token_value('contacts_hours'),
         ],
         $atts,
         'fixspark_contact'

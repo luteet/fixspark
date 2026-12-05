@@ -5,7 +5,7 @@
 ?>
 <?php if(!empty($advantages)) { ?>
 <?php 
-	$hours = get_field("contacts_hours", "option");
+	$hours = fixspark_token_value("hours");
 	$address = get_field("contacts_address", "option");
 ?>
 	<div class="trust"<?= $is_editor ? " style=\"margin-top: 16px; zoom: 0.8\"" : "" ?>>

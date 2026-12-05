@@ -36,7 +36,6 @@ const FS_TOKEN_PATTERN = '/\[\[\s*([a-zA-Z0-9_.\-]+)\s*((?:\|\s*[a-zA-Z_]+)*)\s*
 const FS_TOKEN_ALIASES = [
     'phone' => 'contacts_phone',
     'address' => 'contacts_address',
-    'hours' => 'contacts_hours',
 ];
 
 /**
@@ -121,6 +120,12 @@ function fixspark_token_value($path)
             return get_bloginfo('admin_email');
         case 'site_url':
             return home_url('/');
+        case 'contacts_hours':
+        case 'hours':
+            $hours = get_field("contacts_hours", "option");
+            $days = get_field("contacts_days", "option");
+
+            return $days["from"]["label"] . " – " . $days["to"]["label"] . ", " . date('g A', strtotime($hours["from"])) . " – " . date('g A', strtotime($hours["to"]));
         case 'phone_full':
             return fixspark_token_tel(fixspark_token_option('contacts_phone'));
     }

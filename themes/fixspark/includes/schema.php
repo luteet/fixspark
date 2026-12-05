@@ -161,19 +161,35 @@ function fixspark_schema_area_served() {
  * @return array
  */
 function fixspark_schema_opening_hours() {
+	$hours_values = get_field("contacts_hours", "option");
+	$days 		  = get_field("contacts_days", "option");
+
+	$days_schemas = [
+		"Mo" => "https://schema.org/Monday",
+		"Tu" => "https://schema.org/Tuesday",
+		"We" => "https://schema.org/Wednesday",
+		"Th" => "https://schema.org/Thursday",
+		"Fr" => "https://schema.org/Friday",
+		"Sa" => "https://schema.org/Saturday",
+		"Su" => "https://schema.org/Sunday"
+	];
+
+	$days_data = [];
+	$go = false;
+	foreach ($days_schemas as $day => $value) {
+		if($day == $days["from"]["value"]) $go = true;
+		if($go) {
+			$days_data[] = $value;
+		}
+		if($day == $days["to"]["value"]) $go = false;
+	}
+
 	$hours = [
 		[
 			'@type'     => 'OpeningHoursSpecification',
-			'dayOfWeek' => [
-				'https://schema.org/Monday',
-				'https://schema.org/Tuesday',
-				'https://schema.org/Wednesday',
-				'https://schema.org/Thursday',
-				'https://schema.org/Friday',
-				'https://schema.org/Saturday',
-			],
-			'opens'     => '07:00',
-			'closes'    => '19:00',
+			'dayOfWeek' => $days_data,
+			'opens'     => $hours_values["from"],
+			'closes'    => $hours_values["to"],
 		],
 	];
 
@@ -263,7 +279,10 @@ function fixspark_schema_price_range() {
  * @return string
  */
 function fixspark_schema_opening_hours_text() {
-	return (string) apply_filters('fixspark_schema_opening_hours_text', 'Mo-Sa 07:00-19:00');
+	$hours = get_field("contacts_hours", "option");
+	$days  = get_field("contacts_days", "option");
+
+	return (string) apply_filters('fixspark_schema_opening_hours_text', $days["from"]["value"] . '-' . $days["to"]["value"] . ' ' . $hours["from"] . '-' . $hours["to"]);
 }
 
 /**
