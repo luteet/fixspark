@@ -40,6 +40,13 @@ $phone = get_field("contacts_phone", "option");
 $book_label = get_field("hero_book_label");
 
 $case = get_field("hero_case");
+if(get_field("hero_last_case")) {
+	$case = $last_post = get_posts([
+		'numberposts' => 1,
+		'post_type'   => 'cases',
+		'post_status' => 'publish',
+	])[0]->ID;
+}
 
 $advantages = get_field("advantages", "option");
 
