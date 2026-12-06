@@ -340,7 +340,13 @@
 
 			width: 200%; aspect-ratio: 1;
 
-			background: url(../img/noise.png) center / 750px repeat;
+			background-size: 750px;
+			background-repeat: repeat;
+			background-position: center;
+			background-image: image-set(
+				url("../img/noise.avif") type("image/avif"),
+				url("../img/noise.webp") type("image/webp")
+			);
 			mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
 			border-radius: var(--radius-xl);
 
@@ -350,7 +356,7 @@
 			z-index: 2;
 
 			@media (min-width: 62rem) {
-				background: url(../img/noise.png) center / 1024px repeat;
+				background-size: 1024px;
 			}
 		}
 

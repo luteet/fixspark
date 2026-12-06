@@ -55,7 +55,13 @@
 
 			width: 100%; aspect-ratio: 1;
 
-			background: url(../img/noise.png) center / 750px repeat;
+			background-size: 750px;
+			background-repeat: repeat;
+			background-position: center;
+			background-image: image-set(
+				url("../img/noise.avif") type("image/avif"),
+				url("../img/noise.webp") type("image/webp")
+			);
 			mask-image: linear-gradient(0deg, transparent, black);
 
 			mix-blend-mode: overlay;
@@ -65,7 +71,7 @@
 			opacity: .15;
 
 			@media (min-width: 62rem) {
-				background: url(../img/noise.png) center / 1024px repeat;
+				background-size: 1024px;
 			}
 		}
 
