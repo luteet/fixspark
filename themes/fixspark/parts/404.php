@@ -32,7 +32,6 @@
 							<a 
 								class="page-hero__link" 
 								href="<?= $item["url"] ?><?= $item["anchor"] ? "#" . $item["anchor"] : "" ?>"
-								<?= $item["is_current"] ? ' aria-current="page"' : '' ?>
 							>
 								<?= $item["title"] ?>
 							</a>
