@@ -2,16 +2,21 @@
  * Hero background video.
  *
  * The clip is heavy (2 MB for 720p, 1.3 MB for 540p), so it must never compete
- * with the first paint: the markup ships `preload="none"` and keeps the real
- * URLs in `data-src`. Sources are attached and playback starts only after the
- * page load event, and only when the device/browser actually wants it (motion
- * allowed, no data saver, fast enough connection). The poster stays visible
- * otherwise.
+ * with the first paint: the markup ships `preload="none"`, keeps the real URLs
+ * in `data-src`, and renders a static poster (<img class="hero__poster">) as the
+ * first thing the browser paints.
+ *
+ * The video is attached only after the page load event plus a short delay, so
+ * the still image stays the LCP candidate and the media request does not eat
+ * bandwidth during the critical window. Playback is skipped entirely when the
+ * device/browser does not want it (motion allowed, no data saver, fast enough
+ * connection) — then the poster simply remains.
  *
  * Each <source> is filled in so the browser can pick the one matching its
  * `media` attribute; the small viewport source comes first in the markup.
  */
 
+const START_DELAY = 3000;
 const SLOW_CONNECTIONS = /(^|-)2g$/;
 
 export function initHeroVideo() {
@@ -37,6 +42,18 @@ export function initHeroVideo() {
 			}
 		});
 
+		video.addEventListener(
+			"playing",
+			() => {
+				const poster = document.querySelector(".hero__poster");
+
+				if (poster) {
+					poster.classList.add("is-hidden");
+				}
+			},
+			{ once: true }
+		);
+
 		video.load();
 		video.setAttribute("autoplay", "");
 
@@ -49,9 +66,11 @@ export function initHeroVideo() {
 		}
 	};
 
-	if (document.readyState === "complete") {
-		start();
-	} else {
-		window.addEventListener("load", start, { once: true });
-	}
+	window.addEventListener(
+		"load",
+		() => {
+			window.setTimeout(start, START_DELAY);
+		},
+		{ once: true }
+	);
 }

@@ -57,8 +57,9 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 <section class="hero" id="top" data-theme="dark-surface"<?= $zoom_attr ?>>
 	<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
 	<?php if(!empty($video)) { ?>
-		<?php // The clip is heavy: it is attached and played by js/modules/hero-video.js after load. ?>
-		<video class="hero__background"<?= $cue_attr ?> muted loop playsinline preload="none" poster="<?= ASSETS_URI ?>img/hero-video-preview.avif" aria-hidden="true" tabindex="-1">
+		<?php // The still is the LCP candidate; the clip is attached by js/modules/hero-video.js after load. ?>
+		<img class="hero__poster" src="<?= ASSETS_URI ?>img/hero-video-preview.avif" width="1280" height="720" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
+		<video class="hero__background"<?= $cue_attr ?> muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
 			<source data-src="<?= $video ?>" type="video/mp4">
 		</video>
 	<?php } ?>
