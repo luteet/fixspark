@@ -33,21 +33,6 @@
 			aspect-ratio: 9 / 16;
 		}
 
-		/* &::after {
-			content: "";
-			position: absolute;
-			left: 0; top: 0;
-
-			transform: translate(-50%, -50%);
-
-			height: 200%; aspect-ratio: 1;
-
-			background-color: #fff;
-			mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
-
-			mix-blend-mode: overlay;
-		} */
-
 		&::before {
 			content: "";
 			position: absolute;
@@ -58,17 +43,12 @@
 			background-size: 750px;
 			background-repeat: repeat;
 			background-position: center;
-			background-image: image-set(
-				url("../img/noise.avif") type("image/avif"),
-				url("../img/noise.webp") type("image/webp")
-			);
+			background-image: url("../img/noise.svg");
 			mask-image: linear-gradient(0deg, transparent, black);
 
 			mix-blend-mode: overlay;
 
 			z-index: 2;
-
-			opacity: .15;
 
 			@media (min-width: 62rem) {
 				background-size: 1024px;

@@ -326,7 +326,7 @@
 			border-radius: var(--radius-xl);
 
 			mix-blend-mode: overlay;
-			opacity: 0.15;
+			opacity: .25;
 
 			z-index: 2;
 		}
@@ -343,15 +343,11 @@
 			background-size: 750px;
 			background-repeat: repeat;
 			background-position: center;
-			background-image: image-set(
-				url("../img/noise.avif") type("image/avif"),
-				url("../img/noise.webp") type("image/webp")
-			);
+			background-image: url("../img/noise.svg");
 			mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
 			border-radius: var(--radius-xl);
 
 			mix-blend-mode: overlay;
-			opacity: 0.15;
 
 			z-index: 2;
 

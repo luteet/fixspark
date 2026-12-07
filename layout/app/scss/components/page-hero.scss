@@ -214,16 +214,13 @@
 			background-size: 750px;
 			background-repeat: repeat;
 			background-position: center;
-			background-image: image-set(
-				url("../img/noise.avif") type("image/avif"),
-				url("../img/noise.webp") type("image/webp")
-			);
+			background-image: url("../img/noise.svg");
 			mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
 
 			mix-blend-mode: overlay;
 			z-index: 2;
 
-			opacity: .1;
+			opacity: .75;
 
 			@media (min-width: 62rem) {
 				background-size: 1024px;
