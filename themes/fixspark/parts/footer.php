@@ -41,7 +41,7 @@
 
 			<?php if(!empty($services)) { ?>
 				<nav class="footer__col" aria-label="Services">
-					<h4 class="footer__title">Services</h4>
+					<p class="footer__title">Services</p>
 					<ul class="footer__list">
 						<?php foreach ($services as $index => $service) { ?>
 							<li>
@@ -56,7 +56,7 @@
 
 			<?php if(!empty($nav)) { ?>
 				<nav class="footer__col" aria-label="Company">
-					<h4 class="footer__title">Company</h4>
+					<p class="footer__title">Company</p>
 					<ul class="footer__list">
 						<?php foreach ($nav as $item) { ?>
 							<li>
@@ -74,7 +74,7 @@
 			<?php } ?>
 
 			<div class="footer__col">
-				<h4 class="footer__title">Contact</h4>
+				<p class="footer__title">Contact</p>
 				<div class="footer__contact">
 					<a class="footer__phone" href="tel:<?= $phone_href ?>">
 						<?= $phone ?>
