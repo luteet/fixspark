@@ -62,7 +62,7 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 		<?php // The still is the LCP candidate; the clip is attached by js/modules/hero-video.js after load. ?>
 		<?php 
 			if($video_poster) {
-				echo get_image($video_poster, "full", ["class" => "hero__poster", "aria-hidden" => true]);
+				echo get_image($video_poster, "full", ["class" => "hero__poster", "aria-hidden" => "true"]);
 			} 
 		?>
 		<video class="hero__background"<?= $cue_attr ?> muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
