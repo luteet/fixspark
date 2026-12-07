@@ -33,6 +33,8 @@ $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 
 $video = get_field("hero_video");
+$video_poster = get_field("hero_video_poster");
+
 $eyebrow = get_field("hero_eyebrow");
 
 $phone_label = get_field("hero_call_label");
@@ -58,7 +60,11 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 	<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
 	<?php if(!empty($video)) { ?>
 		<?php // The still is the LCP candidate; the clip is attached by js/modules/hero-video.js after load. ?>
-		<img class="hero__poster" src="<?= ASSETS_URI ?>img/hero-video-preview.avif" width="1280" height="720" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
+		<?php 
+			if($video_poster) {
+				echo get_image($video_poster, "full", ["class" => "hero__poster", "aria-hidden" => true]);
+			} 
+		?>
 		<video class="hero__background"<?= $cue_attr ?> muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
 			<source data-src="<?= $video ?>" type="video/mp4">
 		</video>
