@@ -22,7 +22,10 @@
 
 		border-radius: var(--radius-pill);
 		background-color: var(--surface);
-		mask: url(../img/logo-min.png) center / 100%;
+		mask: image-set(
+				url("../img/logo-min.avif") type("image/avif"),
+				url("../img/logo-min.webp") type("image/webp")
+		) center / 100%;
 
 		transition: background-color .15s;
 	}
