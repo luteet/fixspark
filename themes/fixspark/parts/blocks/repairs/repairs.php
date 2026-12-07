@@ -165,7 +165,11 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 
 		<?php if ($read_label && $read_url) : ?>
 			<div class="repairs__more"<?= $cue_attr ?>>
-				<a class="button button--inverted" href="<?= esc_url($read_url) ?>">
+				<a 
+					class="button button--inverted" 
+					href="<?= esc_url($read_url) ?>"
+					aria-label="View more cases"
+				>
 					<?= esc_html($read_label) ?>
 					<svg width="18" height="18" aria-hidden="true" focusable="false">
 						<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#chevron-right') ?>" />
