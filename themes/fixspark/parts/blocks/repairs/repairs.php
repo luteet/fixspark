@@ -4,8 +4,8 @@
  *
  * Markup is copied from layout/app/html/repairs.html. Cards are built from the
  * `cases` posts: title, quote, invoice price, location page, brand, completion
- * date and the featured image. The read-more link points to the URL set in the
- * block, because cases themselves have no public URLs.
+ * date and the featured image. The "View more" button under the grid points to
+ * the cases archive URL, because cases themselves have no public URLs.
  *
  * On a single brand page the cards start with the cases repaired for that brand
  * (`brand` meta matches the current post). When a brand has fewer than three
@@ -24,7 +24,7 @@ $eyebrow    = get_block_field('repairs_eyebrow');
 $title      = get_block_field('repairs_title');
 $lead       = get_block_field('repairs_lead');
 
-$read_label = get_block_field('repairs_read_label');
+$read_label = get_block_field('repairs_read_label') ?: 'View more';
 $read_url   = get_permalink(284);
 
 $brand_id = 0;
@@ -156,16 +156,22 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 							<p class="case-card__text"><?= wp_kses_post($quote) ?></p>
 						<?php endif; ?>
 						<div class="case-card__footer">
-							<?php if ($read_label && $read_url) : ?>
-								<a href="<?= esc_url($read_url) ?>" class="case-card__link" aria-label="<?= esc_attr($read_label . ': ' . $case_title) ?>">
-									<?= esc_html($read_label) ?>
-								</a>
-							<?php endif; ?>
 							<span class="case-card__price"><?= '' !== $price ? '$' . esc_html($price) : '$&mdash;' ?></span>
 						</div>
 					</div>
 				</article>
 			<?php endforeach; ?>
 		</div>
+
+		<?php if ($read_label && $read_url) : ?>
+			<div class="repairs__more"<?= $cue_attr ?>>
+				<a class="button button--inverted" href="<?= esc_url($read_url) ?>">
+					<?= esc_html($read_label) ?>
+					<svg width="18" height="18" aria-hidden="true" focusable="false">
+						<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#chevron-right') ?>" />
+					</svg>
+				</a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
