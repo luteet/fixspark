@@ -201,7 +201,13 @@
 	}
 }
 
+// Swiper puts role="group" on slides, so the slide is a plain <div> and the
+// review itself is an <article> inside it. The slide is already a flex
+// container, so the card just has to fill it.
+
 .review-card {
+	flex: 1 1 auto;
+
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-3);

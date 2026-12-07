@@ -88,11 +88,14 @@ $reviews = [
 		<div class="swiper reviews__swiper"<?= $cue_attr ?>>
 			<div class="swiper-wrapper">
 				<?php foreach ($reviews as $review) : ?>
-					<article class="swiper-slide review-card">
-						<span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
-						<blockquote class="review-card__text">“<?= esc_html($review['text']) ?>”</blockquote>
-						<p class="review-card__meta"><strong><?= esc_html($review['name']) ?></strong> · <?= esc_html($review['location']) ?></p>
-					</article>
+					<?php // The slide itself must stay a generic element: Swiper puts role="group" on it, and that role is not allowed on <article>. ?>
+					<div class="swiper-slide">
+						<article class="review-card">
+							<span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+							<blockquote class="review-card__text">“<?= esc_html($review['text']) ?>”</blockquote>
+							<p class="review-card__meta"><strong><?= esc_html($review['name']) ?></strong> · <?= esc_html($review['location']) ?></p>
+						</article>
+					</div>
 				<?php endforeach; ?>
 			</div>
 		</div>
