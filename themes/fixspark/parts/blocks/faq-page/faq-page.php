@@ -135,6 +135,12 @@ for ($page = 1; $page <= $total_pages; $page++) {
 $phone = trim((string) get_field('contacts_phone', 'option'));
 $phone_tel = '' !== $phone ? preg_replace('/[^0-9+]/', '', $phone) : '';
 
+// The topics/search/pagination script is enqueued by the block itself, so pages
+// without the directory do not load it; the editor preview never uses it.
+if (!$is_editor) {
+	fixspark_enqueue_theme_script('faq-page');
+}
+
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 ?>

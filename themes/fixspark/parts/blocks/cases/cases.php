@@ -195,6 +195,12 @@ for ($page = 1; $page <= $total_pages; $page++) {
 	}
 }
 
+// The tabs/pagination script is enqueued by the block itself, so pages without
+// the gallery do not load it; the editor preview never uses it.
+if (!$is_editor) {
+	fixspark_enqueue_theme_script('cases-pagination');
+}
+
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 ?>

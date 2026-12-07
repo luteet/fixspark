@@ -137,6 +137,12 @@ for ($page = 1; $page <= $total_pages; $page++) {
 	}
 }
 
+// The in-place pagination script is only needed by the rendered block and only
+// when there is a second page to switch to; the editor preview never uses it.
+if (!$is_editor && $total_pages > 1) {
+	fixspark_enqueue_theme_script('guides-pagination');
+}
+
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 ?>
