@@ -57,8 +57,9 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 <section class="hero" id="top" data-theme="dark-surface"<?= $zoom_attr ?>>
 	<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
 	<?php if(!empty($video)) { ?>
-		<video class="hero__background"<?= $cue_attr ?> autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-			<source src="<?= $video ?>" type="video/mp4">
+		<?php // The clip is heavy: it is attached and played by js/modules/hero-video.js after load. ?>
+		<video class="hero__background"<?= $cue_attr ?> muted loop playsinline preload="none" poster="<?= ASSETS_URI ?>img/hero-video-preview.avif" aria-hidden="true" tabindex="-1">
+			<source data-src="<?= $video ?>" type="video/mp4">
 		</video>
 	<?php } ?>
 	<div class="hero__scrim" aria-hidden="true"></div>

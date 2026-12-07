@@ -7,9 +7,8 @@
 	<title>Fix Spark — Appliance Repair in San Diego County</title>
 	<meta name="description" content="Licensed, insured appliance repair across San Diego County. Diagnostic $70, published repair ranges, same-day where possible.">
 	<link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="css/style.min.css?v=1796636424869">
+	<link rel="stylesheet" href="css/style.min.css?v=1796637413196">
 </head>
 
 <body>
@@ -400,8 +399,9 @@
 		<main class="main" id="main">
 			<section class="hero" id="top" data-theme="dark-surface">
 				<div class="hero__decor section-background mode-2" aria-hidden="true"></div>
-				<video class="hero__background" data-cue="fade" autoplay muted loop playsinline preload="auto" poster="img/hero-video-preview.avif" aria-hidden="true" tabindex="-1">
-					<source src="img/17246203-hd_1920_1080_30fps.mp4" type="video/mp4">
+				<video class="hero__background" data-cue="fade" muted loop playsinline preload="none" poster="img/hero-video-preview.avif" aria-hidden="true" tabindex="-1">
+					<source media="(max-width: 768px)" data-src="img/hero-video-540.mp4" type="video/mp4">
+					<source data-src="img/hero-video-720.mp4" type="video/mp4">
 				</video>
 				<div class="hero__scrim" aria-hidden="true"></div>
 				<div class="container hero__inner" data-cue="fade">
@@ -1603,8 +1603,8 @@
 		</div>
 	</div>
 
-	<script src="js/libs.min.js?v=1796636424869"></script>
-	<script src="js/main.js?v=1796636424869" type="module"></script>
+	<script src="js/libs.min.js?v=1796637413196"></script>
+	<script src="js/main.js?v=1796637413196" type="module"></script>
 
 </body>
 
