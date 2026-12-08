@@ -17,7 +17,7 @@
 		<div class="page-hero__actions">
 			<a class="button button--call" href="tel:<?= $phone_href ?>">
 				<svg width="18" height="18" aria-hidden="true" focusable="false">
-					<use href="<?= ASSETS_URI ?>img/sprites.svg#phone" />
+					<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#phone" />
 				</svg>
 				Call <?= $phone ?>
 			</a>

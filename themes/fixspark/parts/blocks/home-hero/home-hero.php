@@ -102,7 +102,7 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 				<?php if($phone_label) { ?>
 					<a class="button button--call" href="tel:+1<?= preg_replace('/\D/', '', $phone); ?>">
 						<svg width="18" height="18" aria-hidden="true" focusable="false">
-							<use href="<?= ASSETS_URI ?>img/sprites.svg#phone" />
+							<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#phone" />
 						</svg>
 						<?= $phone_label ?> <?= $phone ?>
 					</a>

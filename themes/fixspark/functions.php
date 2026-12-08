@@ -33,6 +33,14 @@ require_once ("includes/images.php");
 
 
 
+// --- PRICE NOTE ---
+
+require_once ("includes/price-note.php");
+
+// --- /PRICE NOTE ---
+
+
+
 // --- ARTICLE TOC ---
 
 require_once ("includes/article-toc.php");

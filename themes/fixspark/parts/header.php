@@ -48,7 +48,7 @@
 									<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
 										Services
 										<svg width="12" height="12" aria-hidden="true" focusable="false">
-											<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+											<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 										</svg>
 									</button>
 
@@ -66,7 +66,7 @@
 															</span>
 															<span class="header__dropdown-arrow" aria-hidden="true">
 																<svg width="16" height="16" aria-hidden="true" focusable="false">
-																	<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+																	<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 																</svg>
 															</span>
 														</a>
@@ -87,7 +87,7 @@
 									<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="brands-menu">
 										Brands
 										<svg width="12" height="12" aria-hidden="true" focusable="false">
-											<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+											<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 										</svg>
 									</button>
 
@@ -102,7 +102,7 @@
 															</span>
 															<span class="header__dropdown-arrow" aria-hidden="true">
 																<svg width="16" height="16" aria-hidden="true" focusable="false">
-																	<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+																	<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 																</svg>
 															</span>
 														</a>
@@ -133,7 +133,7 @@
 										<button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-controls="<?= sanitize_title($item["title"]) ?>-menu">
 											<?= $item["title"] ?>
 											<svg width="12" height="12" aria-hidden="true" focusable="false">
-												<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+												<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 											</svg>
 										</button>
 

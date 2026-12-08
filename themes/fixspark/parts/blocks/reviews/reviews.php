@@ -103,7 +103,7 @@ $reviews = [
 		<div class="reviews__controls"<?= $cue_attr ?>>
 			<button type="button" class="reviews__nav reviews__prev" aria-label="Previous reviews">
 				<svg width="18" height="18" aria-hidden="true" focusable="false">
-					<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-left" />
+					<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-left" />
 				</svg>
 			</button>
 			<div class="swiper-pagination reviews__pagination">
@@ -115,7 +115,7 @@ $reviews = [
 			</div>
 			<button type="button" class="reviews__nav reviews__next" aria-label="Next reviews">
 				<svg width="18" height="18" aria-hidden="true" focusable="false">
-					<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+					<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 				</svg>
 			</button>
 		</div>

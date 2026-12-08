@@ -125,7 +125,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 			<a class="faq__all" href="<?= esc_url($all_url) ?>">
 				<?= esc_html($all_label) ?>
 				<svg width="14" height="14" aria-hidden="true" focusable="false">
-					<use href="<?= ASSETS_URI ?>img/sprites.svg#arrow-right" />
+					<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#arrow-right" />
 				</svg>
 			</a>
 		<?php endif; ?>

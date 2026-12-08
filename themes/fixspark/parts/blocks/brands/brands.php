@@ -74,7 +74,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<span class="brands__name"><?= esc_html(get_the_title($brand)) ?></span>
 						<span class="brands__arrow" aria-hidden="true">
 							<svg width="24" height="24" aria-hidden="true" focusable="false">
-								<use href="<?= ASSETS_URI ?>img/sprites.svg#chevron-right" />
+								<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#chevron-right" />
 							</svg>
 						</span>
 					</a>

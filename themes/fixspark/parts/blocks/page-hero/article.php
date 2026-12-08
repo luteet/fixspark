@@ -19,7 +19,7 @@
 		<?php foreach ($list as $text) { ?>
 			<li>
 				<svg width="18" height="18" aria-hidden="true" focusable="false">
-					<use href="<?= ASSETS_URI ?>img/sprites.svg#check" />
+					<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#check" />
 				</svg>
 				<?= $text ?>
 			</li>

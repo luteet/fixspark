@@ -121,7 +121,7 @@ if(empty($case)) {
 						<?php } ?>
 						<a class="button button--call article__card-call" href="tel:+1<?= $phone_href ?>">
 							<svg width="18" height="18" aria-hidden="true" focusable="false">
-								<use href="<?= ASSETS_URI ?>img/sprites.svg#phone" />
+								<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#phone" />
 							</svg>
 							<?= $phone ?>
 						</a>
@@ -237,7 +237,7 @@ if(empty($case)) {
 									<span class="guide-card__more">
 										Read the guide
 										<svg width="14" height="14" aria-hidden="true" focusable="false">
-											<use href="<?= ASSETS_URI ?>img/sprites.svg#arrow-right" />
+											<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#arrow-right" />
 										</svg>
 									</span>
 								</span>
@@ -249,7 +249,7 @@ if(empty($case)) {
 				<a class="guides__all" href="<?= get_permalink(677) ?>">
 					All guides
 					<svg width="14" height="14" aria-hidden="true" focusable="false">
-						<use href="<?= ASSETS_URI ?>img/sprites.svg#arrow-right" />
+						<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#arrow-right" />
 					</svg>
 				</a>
 			</div>

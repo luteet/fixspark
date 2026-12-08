@@ -69,7 +69,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 				<?php if ($phone) : ?>
 					<a class="button button--call booking__call" href="tel:<?= esc_attr($phone_href) ?>">
 						<svg width="18" height="18" aria-hidden="true" focusable="false">
-							<use href="<?= ASSETS_URI ?>img/sprites.svg#phone" />
+							<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#phone" />
 						</svg>
 						<?= esc_html($phone) ?>
 					</a>
@@ -82,7 +82,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 							<?php if ('' !== trim((string) $credential)) : ?>
 								<li>
 									<svg width="18" height="18" aria-hidden="true" focusable="false">
-										<use href="<?= ASSETS_URI ?>img/sprites.svg#check" />
+										<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#check" />
 									</svg>
 									<span><?= wp_kses_post($credential) ?></span>
 								</li>

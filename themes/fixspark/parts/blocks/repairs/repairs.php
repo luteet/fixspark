@@ -172,7 +172,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 				>
 					<?= esc_html($read_label) ?>
 					<svg width="18" height="18" aria-hidden="true" focusable="false">
-						<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#chevron-right') ?>" />
+						<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg?v=' . ASSETS_VERSION . '#chevron-right') ?>" />
 					</svg>
 				</a>
 			</div>

@@ -61,7 +61,7 @@ $reading_label = fixspark_reading_time_label($guide->ID);
 			<span class="guide-card__more">
 				Read the guide
 				<svg width="14" height="14" aria-hidden="true" focusable="false">
-					<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#arrow-right') ?>" />
+					<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg?v=' . ASSETS_VERSION . '#arrow-right') ?>" />
 				</svg>
 			</span>
 		</span>

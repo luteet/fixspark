@@ -270,7 +270,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 							<span class="case-tile__hint">
 								Open photo
 								<svg width="14" height="14" aria-hidden="true" focusable="false">
-									<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#arrow-right') ?>" />
+									<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg?v=' . ASSETS_VERSION . '#arrow-right') ?>" />
 								</svg>
 							</span>
 						</span>

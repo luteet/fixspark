@@ -86,7 +86,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 					<?php if ($base_eyebrow) : ?>
 						<p class="area-base__eyebrow">
 							<svg width="16" height="16" aria-hidden="true" focusable="false">
-								<use href="<?= ASSETS_URI ?>img/sprites.svg#pin" />
+								<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#pin" />
 							</svg>
 							<?= esc_html($base_eyebrow) ?>
 						</p>
@@ -138,7 +138,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<a href="<?= esc_url($zone_url) ?>" class="area-card area-card--quiet<?= $is_current ? ' is-current' : '' ?>" data-area="<?= esc_attr($zone_slug) ?>"<?= $is_current ? ' aria-current="page"' : '' ?>>
 							<?php if ($is_current) : ?>
 								<svg width="24" height="24" class="area-card__current-base" aria-hidden="true" focusable="false">
-									<use href="<?= ASSETS_URI ?>img/sprites.svg#pin" />
+									<use href="<?= ASSETS_URI ?>img/sprites.svg?v=<?= ASSETS_VERSION ?>#pin" />
 								</svg>
 							<?php endif; ?>
 							<h3 class="area-card__title"><?= esc_html($zone_title) ?></h3>

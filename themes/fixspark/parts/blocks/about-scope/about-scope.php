@@ -113,7 +113,7 @@ $render_flex = static function ($content) {
 						<?php foreach ($texts as $item_text) : ?>
 							<li>
 								<svg width="16" height="16" aria-hidden="true" focusable="false">
-									<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#check') ?>" />
+									<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg?v=' . ASSETS_VERSION . '#check') ?>" />
 								</svg>
 								<?= esc_html($item_text) ?>
 							</li>
@@ -139,11 +139,8 @@ $render_flex = static function ($content) {
 				if ('' === $note) {
 					break;
 				}
-				?>
-				<p class="price-note">
-					<span><?= wp_kses_post($note) ?></span>
-				</p>
-				<?php
+
+				fixspark_price_note($note, ['mark' => false]);
 				break;
 
 			case 'link':

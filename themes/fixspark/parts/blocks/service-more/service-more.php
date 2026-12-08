@@ -113,11 +113,6 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 			<?php endforeach; ?>
 		</ul>
 
-		<?php if ($note) : ?>
-			<p class="price-note">
-				<span class="price-note__mark" aria-hidden="true">~</span>
-				<span><?= wp_kses_post($note) ?></span>
-			</p>
-		<?php endif; ?>
+		<?php fixspark_price_note($note); ?>
 	</div>
 </section>

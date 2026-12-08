@@ -130,7 +130,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 								<?php if ('' !== $visit_item_text) : ?>
 									<li>
 										<svg width="16" height="16" aria-hidden="true" focusable="false">
-											<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg#check') ?>" />
+											<use href="<?= esc_url(ASSETS_URI . 'img/sprites.svg?v=' . ASSETS_VERSION . '#check') ?>" />
 										</svg>
 										<?= wp_kses_post($visit_item_text) ?>
 									</li>
