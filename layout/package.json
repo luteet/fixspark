@@ -41,7 +41,8 @@
     "fslightbox": "^3.8.0",
     "modern-normalize": "^3.0.1",
     "slim-select": "^4.6.4",
-    "swiper": "^14.4.0"
+    "swiper": "^14.4.0",
+    "tippy.js": "^6.3.7"
   },
   "overrides": {
     "baseline-browser-mapping": ">=2.11.0 <3",

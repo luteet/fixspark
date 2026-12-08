@@ -168,14 +168,14 @@ function js() {
 		.pipe(bs.stream());
 }
 
-async function libsScripts(cb) {
-	const concat = (await import('gulp-concat')).default;
-
+function libsScripts() {
+	// Returning the stream from a sync task lets gulp wait for it; an async
+	// wrapper resolved before the stream finished and left libs.min.js stale.
 	return paths.src.libs.js.length ? src(paths.src.libs.js)
 		.pipe(uglify(js_config))
 		.pipe(concat("libs.min.js"))
 		.pipe(dest(paths.build.js))
-		.pipe(bs.stream()) : cb();
+		.pipe(bs.stream()) : Promise.resolve();
 }
 
 
