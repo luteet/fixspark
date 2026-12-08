@@ -19,7 +19,7 @@
 ?>
 
 <figure class="page-hero__media">
-	<?= get_image(get_post_thumbnail_id($case), 'full', ['alt' => $alt]) ?>
+	<?= get_image(get_post_thumbnail_id($case), 'full', ['alt' => $alt, 'loading' => 'eager', 'fetchpriority' => 'low']) ?>
 	<figcaption class="page-hero__caption">
 		<?= $caption ?>
 	</figcaption>
