@@ -54,7 +54,7 @@
 
 			background-image: linear-gradient(180deg, var(--surface-sunken) 0%, transparent 50%);
 
-			opacity: .75;
+			opacity: .5;
 			z-index: 2;
 		}
 
@@ -66,7 +66,7 @@
 
 			width: 100%; aspect-ratio: 5 / 3;
 
-			background-size: 750px;
+			background-size: 512px;
 			background-repeat: repeat;
 			background-position: center;
 			// Revealed by js/modules/noise-texture.js after the load event.
@@ -80,6 +80,8 @@
 			}
 			mask-image: linear-gradient(180deg, var(--surface-sunken) 0%, transparent 50%);
 			mix-blend-mode: overlay;
+
+			opacity: .25;
 
 			z-index: 2;
 		}
