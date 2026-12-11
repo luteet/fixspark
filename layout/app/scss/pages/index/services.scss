@@ -341,7 +341,7 @@
 
 			width: 200%; aspect-ratio: 1;
 
-			background-size: 750px;
+			background-size: 512px;
 			background-repeat: repeat;
 			background-position: center;
 			// Revealed by js/modules/noise-texture.js after the load event.
@@ -358,11 +358,9 @@
 
 			mix-blend-mode: overlay;
 
-			z-index: 2;
+			opacity: .25;
 
-			@media (min-width: 62rem) {
-				background-size: 1024px;
-			}
+			z-index: 2;
 		}
 
 		.swiper-wrapper {
