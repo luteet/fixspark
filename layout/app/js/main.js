@@ -20,6 +20,7 @@ import { initPriceNotes } from "./modules/price-note.js";
 import { initMarquee } from "./modules/marquee.js";
 import { initViewTransition } from "./modules/view-transition.js";
 import { initScrollCue } from "./modules/scroll-cue.js";
+import { initNoiseTexture } from "./modules/noise-texture.js";
 
 initHeader();
 initHeaderDropdowns();
@@ -40,3 +41,4 @@ initPriceNotes();
 initMarquee();
 initViewTransition();
 initScrollCue();
+initNoiseTexture();
