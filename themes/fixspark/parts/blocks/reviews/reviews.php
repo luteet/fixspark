@@ -2,11 +2,14 @@
 /**
  * Reviews block — render template.
  *
- * Markup is copied from layout/app/html/reviews.html. Only the section heading
- * is editable: the review cards, the Google rating summary and the slider
- * controls stay static until the Google account is connected and real reviews
- * are pulled in. "187 reviews, 4.9 average." is part of the static copy, so the
- * Lead field holds only the sentence that follows it.
+ * Markup is copied from layout/app/html/reviews.html. The section heading stays
+ * editable; the review cards and the Google rating summary are filled with the
+ * data the Google Reviews plugin fetched (see `includes/reviews.php`). The
+ * plugin itself is used for data only — its widget markup and assets are not.
+ *
+ * Reviews are the content of the section: without them nothing is rendered, so
+ * the site never shows sample or made-up reviews. In the editor a status note
+ * explains why the section is empty.
  *
  * In the editor the block renders in preview mode ($is_preview): scroll-cue
  * attributes are left out, so nothing stays hidden in the canvas.
@@ -29,36 +32,34 @@ if (empty($title)) {
 	return;
 }
 
+$google  = fixspark_get_google_reviews(10);
+$reviews = $google['reviews'];
+
+// No fetched reviews yet (plugin inactive, place not connected, nothing pulled):
+// render nothing on the site and say so in the editor.
+if (empty($reviews)) {
+	if ($is_editor) {
+		?>
+		<div class="acf-block-empty" role="status">
+			<p class="acf-block-empty__title">No Google reviews yet</p>
+			<p class="acf-block-empty__text">The section appears on the site once the Google Reviews plugin has fetched reviews for a connected place.</p>
+		</div>
+		<?php
+	}
+
+	return;
+}
+
 $zoom_attr = $is_editor ? ' style="zoom: 0.8"' : '';
 $cue_attr = $is_editor ? '' : ' data-cue="fade"';
 
-$reviews = [
-	[
-		'name'     => 'Maria K.',
-		'location' => 'Chula Vista',
-		'text'     => 'Told me the diagnostic price on the phone, showed up in two hours and had the part on the van. The invoice matched the range they quoted.',
-	],
-	[
-		'name'     => 'Devon R.',
-		'location' => 'North Park',
-		'text'     => 'He showed me the burnt element before replacing it and explained the final price. No upsell, no surprise line items.',
-	],
-	[
-		'name'     => 'Priya S.',
-		'location' => 'Property manager, Mission Valley',
-		'text'     => 'We manage six rental units. One call, one invoice per property, and the office dishwasher was back the same afternoon.',
-	],
-	[
-		'name'     => 'Andre T.',
-		'location' => 'Encinitas',
-		'text'     => 'Booked at 8am, technician was here before noon. Replaced the drain pump, cleaned up after himself, and the final bill sat at the low end of the repair range.',
-	],
-	[
-		'name'     => 'Lena M.',
-		'location' => 'La Mesa',
-		'text'     => 'The dryer stopped mid-cycle. They found the thermal fuse and a blocked vent, showed me both, and the flat rate held. No call-out surprises.',
-	],
-];
+$rating_text = $google['rating'];
+$count_text  = number_format_i18n($google['count']);
+$reviews_url = $google['url'];
+
+$summary_rating = (int) round((float) $rating_text);
+$summary_stars  = str_repeat('★', $summary_rating) . str_repeat('☆', max(0, 5 - $summary_rating));
+$summary_label  = $count_text . ' Google reviews. View more';
 ?>
 <section class="section section--alt reviews" id="reviews"<?= $zoom_attr ?>>
 	<div class="section-background mode-3" aria-hidden="true"></div>
@@ -73,14 +74,14 @@ $reviews = [
 					<h2 class="section-head__title"><?= wp_kses_post($title) ?></h2>
 				<?php endif; ?>
 				<?php if ($lead) : ?>
-					<p class="section-lead">187 reviews, 4.9 average. <?= wp_kses_post($lead) ?></p>
+					<p class="section-lead"><?= esc_html($count_text) ?> reviews, <?= esc_html($rating_text) ?> average. <?= wp_kses_post($lead) ?></p>
 				<?php endif; ?>
 			</div>
-			<a href="#" class="reviews__summary" aria-label="187 Google reviews. View more">
-				<div class="reviews__score">4.9</div>
+			<a href="<?= esc_url($reviews_url ?: '#') ?>" class="reviews__summary"<?= $reviews_url ? ' target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="<?= esc_attr($summary_label) ?>">
+				<div class="reviews__score"><?= esc_html($rating_text) ?></div>
 				<div>
-					<span class="stars" aria-hidden="true">★★★★★</span>
-					<p class="reviews__meta">187 Google reviews</p>
+					<span class="stars" aria-hidden="true"><?= esc_html($summary_stars) ?></span>
+					<p class="reviews__meta"><?= esc_html($count_text) ?> Google reviews</p>
 				</div>
 			</a>
 		</div>
@@ -88,12 +89,13 @@ $reviews = [
 		<div class="swiper reviews__swiper"<?= $cue_attr ?>>
 			<div class="swiper-wrapper">
 				<?php foreach ($reviews as $review) : ?>
+					<?php $review_rating = max(0, min(5, (int) $review['rating'])); ?>
 					<?php // The slide itself must stay a generic element: Swiper puts role="group" on it, and that role is not allowed on <article>. ?>
 					<div class="swiper-slide">
 						<article class="review-card">
-							<span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+							<span class="stars" aria-label="<?= esc_attr('Rated ' . $review_rating . ' out of 5') ?>"><?= str_repeat('★', $review_rating) . str_repeat('☆', 5 - $review_rating) ?></span>
 							<blockquote class="review-card__text">“<?= esc_html($review['text']) ?>”</blockquote>
-							<p class="review-card__meta"><strong><?= esc_html($review['name']) ?></strong> · <?= esc_html($review['location']) ?></p>
+							<p class="review-card__meta"><strong><?= esc_html($review['name']) ?></strong><?php if (!empty($review['date'])) : ?> · <?= esc_html($review['date']) ?><?php endif; ?></p>
 						</article>
 					</div>
 				<?php endforeach; ?>

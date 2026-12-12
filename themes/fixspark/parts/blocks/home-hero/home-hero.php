@@ -2,10 +2,10 @@
 /**
  * Home Hero block — render template.
  *
- * Markup is copied from layout/app/index.html (hero section) and stays static
- * for now. Fields are registered in the ACF field group "Home Hero" and will
- * be wired into the template later. The hero__media panel and the Google
- * rating are intentionally left without fields.
+ * Markup is copied from layout/app/index.html (hero section). Fields are
+ * registered in the ACF field group "Home Hero". The hero__media panel is
+ * intentionally left without fields; the Google rating is filled from the
+ * Google Reviews plugin data and is left out while the plugin has none.
  *
  * In the editor the block always renders in preview mode ($is_preview) and no
  * frontend scripts run in the canvas. So the scroll-cue attributes are left
@@ -51,6 +51,15 @@ if(get_field("hero_last_case")) {
 }
 
 $advantages = get_field("advantages", "option");
+
+$google_rating = fixspark_get_google_rating();
+$google_count  = number_format_i18n($google_rating['count']);
+
+$google_stars = '';
+if ($google_rating['count'] > 0) {
+	$google_score = (int) round((float) $google_rating['rating']);
+	$google_stars = str_repeat('★', $google_score) . str_repeat('☆', max(0, 5 - $google_score));
+}
 
 $diagnostic            = get_field('diagnostic', 'option');
 $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
@@ -113,19 +122,21 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 					</a>
 				<?php } ?>
 			</div>
-			<div class="hero__trust">
-				<a href="#" class="google-rating" aria-label="187 Google reviews. View more">
-					<img class="google-rating__logo" src="<?= ASSETS_URI ?>img/google-logo.webp" width="24" height="25" alt="Google">
-					<span class="google-rating__body">
-						<span class="google-rating__top">
-							<span class="google-rating__score">4.9</span>
-							<span class="stars google-rating__stars" aria-hidden="true">★★★★★</span>
-							<span class="visually-hidden">out of 5</span>
+			<?php if ($google_rating['count'] > 0) : ?>
+				<div class="hero__trust">
+					<a href="<?= esc_url($google_rating['url'] ?: '#') ?>" class="google-rating"<?= $google_rating['url'] ? ' target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="<?= esc_attr($google_count . ' Google reviews. View more') ?>">
+						<img class="google-rating__logo" src="<?= ASSETS_URI ?>img/google-logo.webp" width="24" height="25" alt="Google">
+						<span class="google-rating__body">
+							<span class="google-rating__top">
+								<span class="google-rating__score"><?= esc_html($google_rating['rating']) ?></span>
+								<span class="stars google-rating__stars" aria-hidden="true"><?= esc_html($google_stars) ?></span>
+								<span class="visually-hidden">out of 5</span>
+							</span>
+							<span class="google-rating__meta"><?= esc_html($google_count) ?> Google reviews</span>
 						</span>
-						<span class="google-rating__meta">187 Google reviews</span>
-					</span>
-				</a>
-			</div>
+					</a>
+				</div>
+			<?php endif; ?>
 		</div>
 		
 		<?php if($case) { ?>

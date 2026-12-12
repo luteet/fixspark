@@ -33,6 +33,15 @@ require_once ("includes/images.php");
 
 
 
+// --- GOOGLE REVIEWS ---
+
+// Reviews section data: rows of the Google Reviews plugin tables.
+require_once ("includes/reviews.php");
+
+// --- /GOOGLE REVIEWS ---
+
+
+
 // --- PRICE NOTE ---
 
 require_once ("includes/price-note.php");

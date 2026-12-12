@@ -1,7 +1,7 @@
 {
 	"name": "acf/reviews",
 	"title": "Reviews",
-	"description": "Google reviews section: editable heading, static review cards until the Google account is connected.",
+	"description": "Google reviews section: editable heading, review cards and rating summary filled from the Google Reviews plugin data. Hidden while the plugin has no reviews.",
 	"category": "fixspark",
 	"icon": "star-filled",
 	"keywords": ["reviews", "google", "rating"],
