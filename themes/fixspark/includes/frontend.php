@@ -1,6 +1,6 @@
 <?php 
 
-define("ASSETS_VERSION", "1.0.52");
+define("ASSETS_VERSION", "1.0.53");
 
 function add_type_attribute($tag, $handle, $src) {
 

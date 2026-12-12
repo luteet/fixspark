@@ -13,6 +13,7 @@ export function initReviewsSlider() {
 		spaceBetween: 24,
 		slidesPerView: 1,
 		grabCursor: true,
+		autoHeight: true,
 		a11y: {
 			prevSlideMessage: "Previous reviews",
 			nextSlideMessage: "Next reviews",

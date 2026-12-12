@@ -4,7 +4,7 @@
 import { initHeader } from "./modules/header.js";
 import { initHeaderDropdowns } from "./modules/header-dropdowns.js";
 import { initBookingForm } from "./modules/booking-form.js";
-import { initReviewsSlider } from "./modules/reviews-slider.js";
+import { initReviewsSlider } from "./modules/reviews-slider.js?1";
 import { initAreas } from "./modules/areas.js";
 import { initHeroVideo } from "./modules/hero-video.js";
 import { initHeroTitleSlider } from "./modules/hero-title-slider.js";
