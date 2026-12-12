@@ -336,6 +336,8 @@ function fixspark_editor_token_system_items()
         fixspark_editor_token_item('year', __('Current year', 'raft'), 'system'),
         fixspark_editor_token_item('site_name', __('Site name', 'raft'), 'system'),
         fixspark_editor_token_item('site_url', __('Site URL', 'raft'), 'system'),
+        fixspark_editor_token_item('google_rating', __('Google rating', 'raft'), 'system'),
+        fixspark_editor_token_item('google_reviews', __('Google reviews count', 'raft'), 'system'),
     ];
 }
 

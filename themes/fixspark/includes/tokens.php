@@ -17,7 +17,9 @@
  *   Anything else is an ACF field name on the Theme options page. Dots dive into
  *   values: `[[advantages.0.advantage_text]]`. Short aliases: `[[phone]]`,
  *   `[[address]]`, `[[hours]]`. Virtual tokens: `[[year]]`, `[[site_name]]`,
- *   `[[site_url]]`, `[[phone_tel]]` (a ready-to-use `tel:` link for `[[phone]]`).
+ *   `[[site_url]]`, `[[phone_tel]]` (a ready-to-use `tel:` link for `[[phone]]`),
+ *   `[[google_rating]]` and `[[google_reviews]]` (rating and review count from
+ *   the Google Reviews plugin data; both stay as tokens until it has any).
  *
  *   Filters: money, tel, upper, lower, br, raw.
  *
@@ -104,6 +106,23 @@ function fixspark_token_tel($phone)
 }
 
 /**
+ * Rating summary from the Google Reviews plugin data.
+ *
+ * The plugin is optional: without its tables the summary is empty and the
+ * tokens stay visible instead of printing an unverified rating.
+ *
+ * @return array{rating: string, count: int}
+ */
+function fixspark_token_google_summary()
+{
+    if (!function_exists('fixspark_get_google_rating')) {
+        return ['rating' => '', 'count' => 0];
+    }
+
+    return fixspark_get_google_rating();
+}
+
+/**
  * Resolve a token path to its raw value.
  *
  * @param string $path Token path, e.g. `diagnostic`, `diagnostic_old`, `advantages.0.advantage_text`.
@@ -120,6 +139,15 @@ function fixspark_token_value($path)
             return get_bloginfo('admin_email');
         case 'site_url':
             return home_url('/');
+        case 'google_rating':
+            $google = fixspark_token_google_summary();
+
+            return '' !== $google['rating'] ? $google['rating'] : null;
+        case 'google_reviews':
+        case 'google_review_count':
+            $google = fixspark_token_google_summary();
+
+            return $google['count'] > 0 ? number_format_i18n($google['count']) : null;
         case 'contacts_hours':
         case 'hours':
             $hours = get_field("contacts_hours", "option");
