@@ -3,7 +3,7 @@
 
 import { initHeader } from "./modules/header.js";
 import { initHeaderDropdowns } from "./modules/header-dropdowns.js";
-import { initBookingForm } from "./modules/booking-form.js";
+import { initBookingForm } from "./modules/booking-form.js?1";
 import { initReviewsSlider } from "./modules/reviews-slider.js?1";
 import { initAreas } from "./modules/areas.js";
 import { initHeroVideo } from "./modules/hero-video.js";

@@ -7,10 +7,10 @@
  * credentials list and the form note come from Theme options, because they are
  * shared with the header, footer and other sections.
  *
- * The form itself stays static: the fields, the service list and the demo submit
- * handler in app/js/modules/booking-form.js rely on the fixed #booking-form,
- * #form-status and #service ids. Only the note under the button is editable
- * (Theme option `booking_note`).
+ * The form itself stays static: the fields, the service and brand lists and the
+ * demo submit handler in app/js/modules/booking-form.js rely on the fixed
+ * #booking-form, #form-status, #service and #brand ids. Only the note under the
+ * button is editable (Theme option `booking_note`).
  *
  * In the editor the block renders in preview mode ($is_preview): scroll-cue
  * attributes are left out and the section is zoomed out slightly so the
@@ -109,6 +109,10 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 					<div class="form-card__field">
 						<span class="form-card__label" for="service">Service</span>
 						<span class="form-card__input">Choose an appliance</span>
+					</div>
+					<div class="form-card__field">
+						<span class="form-card__label" for="brand">Brand</span>
+						<span class="form-card__input">Choose a brand</span>
 					</div>
 					<button class="button button--book form-card__button" type="button">Book service</button>
 					<?php if ($note) : ?>
