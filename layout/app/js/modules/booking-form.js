@@ -1,13 +1,16 @@
-// Booking form: custom select (SlimSelect from libs.min.js), service
+// Booking form: custom selects (SlimSelect from libs.min.js), service
 // preselection and the demo submit handler.
 //
 // The native <select> stays in the form as the value holder; the library
 // renders its control right next to it.
 
 const serviceSelect = document.getElementById("service");
+const brandSelect = document.getElementById("brand");
 
-export function setServiceError(isError) {
-	const field = serviceSelect ? serviceSelect.closest(".form-card__field") : null;
+// Marks the SlimSelect control that replaced a hidden native <select>.
+
+export function setSelectError(selectElement, isError) {
+	const field = selectElement ? selectElement.closest(".form-card__field") : null;
 	const slimMain = field ? field.querySelector(".ss-main") : null;
 
 	if (!slimMain) return;
@@ -17,20 +20,30 @@ export function setServiceError(isError) {
 	if (isError) slimMain.focus();
 }
 
-const serviceSelectControl = window.SlimSelect && serviceSelect
-	? new window.SlimSelect({
-		select: serviceSelect,
+export function setServiceError(isError) {
+	setSelectError(serviceSelect, isError);
+}
+
+function createSelectControl(selectElement) {
+	if (!window.SlimSelect || !selectElement) return null;
+
+	return new window.SlimSelect({
+		select: selectElement,
 		settings: {
 			showSearch: false,
 			allowDeselect: false
 		},
 		events: {
 			afterChange: function () {
-				setServiceError(false);
+				setSelectError(selectElement, false);
 			}
 		}
-	})
-	: null;
+	});
+}
+
+const serviceSelectControl = createSelectControl(serviceSelect);
+
+createSelectControl(brandSelect);
 
 // Puts a service into the booking form. Used by the header dropdown links and
 // by the service page's own data-preselect-service attribute.
@@ -65,8 +78,10 @@ export function initBookingForm() {
 
 		if (!form.checkValidity()) {
 			// the native <select> is hidden by SlimSelect, so browsers cannot
-			// anchor a validation bubble to it — flag the custom control instead
+			// anchor a validation bubble to it — flag the custom controls instead
 			if (serviceSelect && !serviceSelect.checkValidity()) setServiceError(true);
+
+			if (brandSelect && !brandSelect.checkValidity()) setSelectError(brandSelect, true);
 
 			const invalidControl = form.querySelector(":invalid:not(select)");
 
