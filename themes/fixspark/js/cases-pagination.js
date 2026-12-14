@@ -105,7 +105,7 @@
 		}
 
 		function scrollToList() {
-			list.scrollIntoView({
+			tabs.scrollIntoView({
 				block: "start",
 				behavior: "instant"
 			});
