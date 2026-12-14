@@ -519,6 +519,18 @@
 		@media (max-width: 63.9375rem) {
 			display: none;
 		}
+
+		@media (hover: hover) and (pointer: fine) {
+			transition: color .15s;
+
+			&:hover {
+				color: var(--accent);
+			}
+		
+			&:active {
+				color: var(--accent-active);
+			}
+		}
 	}
 
 	// .header--scrolled .header__phone, .header--menu-open .header__phone
