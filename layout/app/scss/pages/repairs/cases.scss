@@ -73,6 +73,8 @@
 	// .cases__gallery
 
 	&__gallery {
+		position: relative;
+
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-4);
@@ -80,6 +82,22 @@
 		// the tiles collapse when a filter is picked — the scroll lock in
 		// main.js handles the offset, so the browser must not re-anchor it
 		overflow-anchor: none;
+
+		transition: opacity .15s;
+
+		&[aria-busy="true"] {
+			opacity: .5;
+
+			user-select: none;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+
+				cursor: progress;
+			}
+		}
 
 		@media (max-width: 64rem) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
