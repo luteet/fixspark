@@ -38,6 +38,7 @@ const FS_TOKEN_PATTERN = '/\[\[\s*([a-zA-Z0-9_.\-]+)\s*((?:\|\s*[a-zA-Z_]+)*)\s*
 const FS_TOKEN_ALIASES = [
     'phone' => 'contacts_phone',
     'address' => 'contacts_address',
+    'full_address' => 'contacts_full_address',
 ];
 
 /**
