@@ -64,6 +64,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
+
+		scroll-margin-top: calc(var(--header-h) + var(--page-gutter) + 16px);
 	}
 
 	// .faq-page__tab
@@ -144,7 +146,22 @@
 
 		// filtering changes the height — the browser must not re-anchor the page
 		overflow-anchor: none;
-		scroll-margin-top: calc(var(--header-h) + var(--page-gutter) + 16px);
+
+		transition: opacity .15s;
+
+		&[aria-busy="true"] {
+			opacity: .5;
+
+			user-select: none;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+
+				cursor: progress;
+			}
+		}
 
 		@media (max-width: 40rem) {
 			grid-template-columns: minmax(0, 1fr);

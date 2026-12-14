@@ -63,9 +63,9 @@
 		}
 
 		function scrollToList() {
-			list.scrollIntoView({
+			tabs.scrollIntoView({
 				block: "start",
-				behavior: reduceMotion ? "auto" : "smooth"
+				behavior: "instant"
 			});
 		}
 
@@ -204,6 +204,7 @@
 			var id = ++requestId;
 
 			busy = true;
+			list.setAttribute("aria-busy", "true");
 
 			fetch(url, {
 				credentials: "same-origin",
@@ -255,6 +256,9 @@
 
 					busy = false;
 					window.location.assign(url);
+				})
+				.finally(() => {
+					list.removeAttribute("aria-busy");
 				});
 		}
 
