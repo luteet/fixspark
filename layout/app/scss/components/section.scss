@@ -72,7 +72,6 @@
 				url("../img/noise.png") type("image/png")
 			);
 		}
-		//background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/1k_Dissolve_Noise_Texture.png/960px-1k_Dissolve_Noise_Texture.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail");
 		mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
 
 		mix-blend-mode: overlay;

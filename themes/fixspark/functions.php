@@ -222,3 +222,10 @@ require_once ("includes/yoast.php");
 require_once ("includes/schema.php");
 
 // --- /YOAST SEO ---
+
+
+// --- CACHE ---
+
+require_once ("includes/wpfc-cache.php");
+
+// --- /CACHE ---
