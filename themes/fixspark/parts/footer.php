@@ -81,8 +81,13 @@
 					</a>
 					<a class="footer__link" href="mailto:<?php bloginfo("admin_email") ?>"><?php bloginfo("admin_email") ?></a>
 					<span class="footer__muted"><?= fixspark_token_value("contacts_hours") ?></span>
-					<span class="footer__muted"><?= get_field("contacts_full_address", "option") ?></span>
-					<span class="footer__muted"><?= get_field("contacts_address", "option") ?></span>
+					<?php 
+						$license = get_field("licence", "option");
+						if($license) {
+					?>
+						<span class="footer__muted">License: <?= $license ?></span>
+					<?php } ?>
+					<span class="footer__muted"><?= get_field("contacts_full_address", "option") ?> <br> <?= get_field("contacts_address", "option") ?></span>
 				</div>
 			</div>
 		</div>
