@@ -33,6 +33,7 @@ function fixspark_contact_shortcode($atts = [], $content = null)
             'address' => fixspark_option('contacts_address'),
             'phone'   => fixspark_option('contacts_phone'),
             'email'   => get_bloginfo("admin_email"),
+            'licence' => get_field("licence", "option"),
             'hours'   => fixspark_token_value('contacts_hours'),
         ],
         $atts,
@@ -47,6 +48,10 @@ function fixspark_contact_shortcode($atts = [], $content = null)
 
     if ($atts['address']) {
         $lines[] = esc_html($atts['address']);
+    }
+
+    if ($atts['licence']) {
+        $lines[] = 'Licence: ' . esc_html($atts['licence']);
     }
 
     if ($atts['phone']) {

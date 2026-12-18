@@ -85,7 +85,7 @@
 						$license = get_field("licence", "option");
 						if($license) {
 					?>
-						<span class="footer__muted">License: <?= $license ?></span>
+						<span class="footer__muted">Licence: <?= $license ?></span>
 					<?php } ?>
 					<span class="footer__muted"><?= get_field("contacts_full_address", "option") ?> <br> <?= get_field("contacts_address", "option") ?></span>
 				</div>
