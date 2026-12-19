@@ -157,7 +157,7 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 		?>
 			<div class="hero__media" role="img" aria-label="Note: <?= $quote ?>; Diagnostic: <?= $diagnostic_price ?>; Repair: <?= $repair_price ?>">
 				<div class="hero__media-top">
-					<span>CUSTOMER SERVICE STORY</span>
+					<span>Case</span>
 					<span class="hero__tag"><?= $location_name ?> · <?= $date_year ?></span>
 					<span class="hero__tag"><?= $completion_label ?></span>
 				</div>
