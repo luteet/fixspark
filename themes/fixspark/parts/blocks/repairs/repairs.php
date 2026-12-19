@@ -146,6 +146,7 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<?php if ($image_id) : ?>
 							<?= get_image($image_id, 'medium_large', ['alt' => '']) ?>
 						<?php endif; ?>
+						<span class="case-card__price-label"><?= '' !== $price ? '$' . esc_html($price) : '$&mdash;' ?></span>
 					</div>
 					<div class="case-card__body">
 						<?php if (!empty($meta_parts)) : ?>
@@ -155,9 +156,6 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<?php if ($quote) : ?>
 							<p class="case-card__text"><?= wp_kses_post($quote) ?></p>
 						<?php endif; ?>
-						<div class="case-card__footer">
-							<span class="case-card__price"><?= '' !== $price ? '$' . esc_html($price) : '$&mdash;' ?></span>
-						</div>
 					</div>
 				</article>
 			<?php endforeach; ?>
