@@ -14,7 +14,7 @@ import { initFaqPage } from "./modules/faq-page.js";
 import { initGuidesPagination } from "./modules/guides-pagination.js";
 import { initAnchorLinks } from "./modules/anchor-links.js";
 import { initCasesFilter } from "./modules/cases-filter.js";
-import { initLightbox } from "./modules/lightbox.js";
+import { initLightbox } from "./modules/lightbox.js?3";
 import { setImageAspectRatios } from "./modules/aspect-ratio.js";
 import { initPriceNotes } from "./modules/price-note.js";
 import { initMarquee } from "./modules/marquee.js";

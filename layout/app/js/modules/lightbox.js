@@ -1,7 +1,8 @@
 // FsLightbox (libs.min.js) scans the document on its own and groups every
 // anchor with a data-fslightbox value into a gallery named by that value.
-// A gallery with a single source opens as one photo, without slider arrows,
-// which is what the case tiles use.
+// A tile opens one photo from its href; when it also carries a data-sources list
+// (several photo URLs, the cover first), the module swaps that list into the
+// tile's instance so the same link opens a slider.
 //
 // While a photo is open the plug-in hides the page scrollbar by adding a class
 // to <html>, so the viewport gets wider and every centred block moves. Its own
@@ -43,6 +44,39 @@ function setCaption(text) {
 	caption.textContent = text;
 }
 
+// data-sources carries the photo list of a gallery: comma separated URLs or a
+// JSON array of strings.
+function parseSources(value) {
+	if (!value) return [];
+
+	const trimmed = value.trim();
+
+	if (trimmed.charAt(0) === "[") {
+		try {
+			const parsed = JSON.parse(trimmed);
+
+			if (Array.isArray(parsed)) {
+				return parsed
+					.filter(function (item) {
+						return typeof item === "string" && item.trim() !== "";
+					})
+					.map(function (item) {
+						return item.trim();
+					});
+			}
+		} catch (error) {
+			// Not valid JSON — fall through to the comma separated list.
+		}
+	}
+
+	return trimmed
+		.split(",")
+		.map(function (item) {
+			return item.trim();
+		})
+		.filter(Boolean);
+}
+
 // Measured with a probe, not from the document: by the time the state class
 // appears the root scrollbar is already hidden and clientWidth is misleading.
 function getScrollbarWidth() {
@@ -78,6 +112,27 @@ export function initLightbox() {
 	});
 
 	window.refreshFsLightbox();
+
+	// FsLightbox builds its slides lazily on the first open, so the gallery
+	// list can be written into the refreshed instance before any click. The
+	// link href stays the cover if the list does not start with it.
+	const instances = window.fsLightboxInstances || {};
+
+	links.forEach(function (link) {
+		const sources = parseSources(link.getAttribute("data-sources"));
+		const instance = instances[link.getAttribute("data-fslightbox")];
+
+		if (!sources.length || !instance) return;
+
+		const href = link.getAttribute("href");
+
+		if (href && sources.indexOf(href) === -1) sources.unshift(href);
+
+		instance.props.sources = sources;
+		instance.props.types = sources.map(function () {
+			return "image";
+		});
+	});
 
 	// The plug-in opens the photo from its own click handler, so the caption is
 	// written on the next frame, when the overlay already exists in the DOM.

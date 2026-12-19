@@ -238,14 +238,15 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 		<ul class="cases__gallery" data-cases-list data-cases-found="<?= $found ?>" data-cases-pages="<?= $total_pages ?>"<?= $cue_attr ?>>
 			<?php foreach ($cases_query->posts as $case) : ?>
 				<?php
-					$thumb_id  = (int) get_post_thumbnail_id($case);
-					$price     = trim((string) get_field('repair_price', $case->ID));
-					$quote     = trim((string) get_field('quote', $case->ID));
-					$location  = get_field('location_page', $case->ID);
-					$area_name = $location ? get_the_title($location) : '';
-					$case_terms = get_the_terms($case, 'cases-category');
-					$slug       = (!empty($case_terms) && !is_wp_error($case_terms)) ? $case_terms[0]->slug : '';
-					$full_url   = wp_get_attachment_image_url($thumb_id, 'full');
+					$thumb_id     = (int) get_post_thumbnail_id($case);
+					$gallery      = get_field("gallery", $case->ID) ?: "";
+					$price        = trim((string) get_field('repair_price', $case->ID));
+					$quote        = trim((string) get_field('quote', $case->ID));
+					$location     = get_field('location_page', $case->ID);
+					$area_name    = $location ? get_the_title($location) : '';
+					$case_terms   = get_the_terms($case, 'cases-category');
+					$slug         = (!empty($case_terms) && !is_wp_error($case_terms)) ? $case_terms[0]->slug : '';
+					$full_url     = wp_get_attachment_image_url($thumb_id, 'full');
 
 					$tile_title = esc_html(get_the_title($case));
 
@@ -257,7 +258,15 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 					$caption    = wp_strip_all_tags($quote);
 				?>
 				<li class="case-tile" data-cases-category="<?= esc_attr($slug) ?>">
-					<a class="case-tile__link" href="<?= esc_url($full_url) ?>" data-fslightbox="case-<?= (int) $case->ID ?>" data-type="image" data-caption="<?= esc_attr($caption) ?>" target="_blank" rel="noopener">
+					<a class="case-tile__link" 
+						href="<?= esc_url($full_url) ?>" 
+						data-fslightbox="case-<?= (int) $case->ID ?>" 
+						data-type="image" 
+						data-caption="<?= esc_attr($caption) ?>" 
+						<?= !empty($gallery) ? 'data-sources="' . implode(", ", $gallery) . '"' : '' ?>
+						target="_blank" 
+						rel="noopener"
+					>
 						<?= get_image($thumb_id, 'large', [
 							'class' => 'case-tile__image',
 							'alt'   => $alt,
