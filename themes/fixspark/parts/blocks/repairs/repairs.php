@@ -146,7 +146,9 @@ $cue_attr  = $is_editor ? '' : ' data-cue="fade"';
 						<?php if ($image_id) : ?>
 							<?= get_image($image_id, 'medium_large', ['alt' => '']) ?>
 						<?php endif; ?>
-						<span class="case-card__price-label"><?= '' !== $price ? '$' . esc_html($price) : '$&mdash;' ?></span>
+						<?php if ($price) : ?>
+						<span class="case-card__price-label"><?= '$' . esc_html($price) ?></span>
+						<?php endif; ?>
 					</div>
 					<div class="case-card__body">
 						<?php if (!empty($meta_parts)) : ?>

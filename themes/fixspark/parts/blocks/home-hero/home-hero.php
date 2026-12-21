@@ -152,7 +152,8 @@ $commercial_diagnostic = get_field('commercial_diagnostic', 'option');
 			$is_commercial = get_field("commercial", $case);
 			$diagnostic_price = $is_commercial ? "$" . $commercial_diagnostic["price"] : "$" . $diagnostic["price"];
 			$diagnostic_price_old = $is_commercial ? "$" . $commercial_diagnostic["price_old"] : "$" . $diagnostic["price_old"];
-			$repair_price = "$" . get_field("repair_price", $case) ?: "0";
+			$repair_price_value = get_field("repair_price", $case);
+			$repair_price = $repair_price_value ? "$" . $repair_price_value : "-";
 
 		?>
 			<div class="hero__media" role="img" aria-label="Note: <?= $quote ?>; Diagnostic: <?= $diagnostic_price ?>; Repair: <?= $repair_price ?>">

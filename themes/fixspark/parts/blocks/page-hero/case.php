@@ -4,12 +4,12 @@
 
 	$location = get_field("location_page", $case);
 	$brand = get_field("brand", $case);
-	$repair_price = "$" . get_field("repair_price", $case) ?: "0";
+	$repair_price = get_field("repair_price", $case) ? "$" . get_field("repair_price", $case) : "";
 
 	$caption_array = [];
 	$caption_array[] = get_the_title($location);
 	if($brand) $caption_array[] = get_the_title($brand);
-	$caption_array[] = $repair_price;
+	if($repair_price) $caption_array[] = $repair_price;
 
 	$caption = join(" · ", $caption_array);
 
